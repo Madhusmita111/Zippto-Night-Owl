@@ -111,63 +111,63 @@
             "name": "gmv",
             "dataType": "double",
             "sourceColumn": "gmv",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "discount",
             "dataType": "double",
             "sourceColumn": "discount",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "delivery_fee",
             "dataType": "double",
             "sourceColumn": "delivery_fee",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "refund_gmv",
             "dataType": "double",
             "sourceColumn": "refund_gmv",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "net_gmv",
             "dataType": "double",
             "sourceColumn": "net_gmv",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "net_revenue_inr",
             "dataType": "double",
             "sourceColumn": "net_revenue_inr",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "rider_cost_inr",
             "dataType": "double",
             "sourceColumn": "rider_cost_inr",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "packaging_cost_inr",
             "dataType": "double",
             "sourceColumn": "packaging_cost_inr",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
             "name": "cm_before_store_cost_inr",
             "dataType": "double",
             "sourceColumn": "cm_before_store_cost_inr",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           },
           {
@@ -242,7 +242,7 @@
             "name": "fixed_store_cost_inr",
             "dataType": "double",
             "sourceColumn": "fixed_store_cost_inr",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "sum"
           }
         ],
@@ -759,14 +759,14 @@
             "name": "proj_cm_current_inr",
             "dataType": "double",
             "sourceColumn": "proj_cm_current_inr",
-            "formatString": "₹#,##0",
+            "formatString": "#,##0",
             "summarizeBy": "sum"
           },
           {
             "name": "proj_cm_turnaround_inr",
             "dataType": "double",
             "sourceColumn": "proj_cm_turnaround_inr",
-            "formatString": "₹#,##0",
+            "formatString": "#,##0",
             "summarizeBy": "sum"
           }
         ],
@@ -808,56 +808,56 @@
             "name": "gmv",
             "dataType": "double",
             "sourceColumn": "gmv",
-            "formatString": "₹#,##0",
+            "formatString": "#,##0",
             "summarizeBy": "sum"
           },
           {
             "name": "net_gmv",
             "dataType": "double",
             "sourceColumn": "net_gmv",
-            "formatString": "₹#,##0",
+            "formatString": "#,##0",
             "summarizeBy": "sum"
           },
           {
             "name": "aov",
             "dataType": "double",
             "sourceColumn": "aov",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           },
           {
             "name": "net_rev_ord",
             "dataType": "double",
             "sourceColumn": "net_rev_ord",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           },
           {
             "name": "rider_ord",
             "dataType": "double",
             "sourceColumn": "rider_ord",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           },
           {
             "name": "pkg_ord",
             "dataType": "double",
             "sourceColumn": "pkg_ord",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           },
           {
             "name": "var_cm_ord",
             "dataType": "double",
             "sourceColumn": "var_cm_ord",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           },
           {
             "name": "total_var_cm",
             "dataType": "double",
             "sourceColumn": "total_var_cm",
-            "formatString": "₹#,##0",
+            "formatString": "#,##0",
             "summarizeBy": "sum"
           },
           {
@@ -878,21 +878,21 @@
             "name": "fixed_store_cost",
             "dataType": "double",
             "sourceColumn": "fixed_store_cost",
-            "formatString": "₹#,##0",
+            "formatString": "#,##0",
             "summarizeBy": "sum"
           },
           {
             "name": "fixed_per_ord",
             "dataType": "double",
             "sourceColumn": "fixed_per_ord",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           },
           {
             "name": "cm_per_order",
             "dataType": "double",
             "sourceColumn": "cm_per_order",
-            "formatString": "₹#,##0.00",
+            "formatString": "#,##0.00",
             "summarizeBy": "average"
           }
         ],
@@ -1019,22 +1019,22 @@
           {
             "name": "Gross GMV Since Launch",
             "expression": "CALCULATE(SUM('fact_orders_economics'[gmv]), 'fact_orders_economics'[since_launch] = 1)",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "Refunded GMV Since Launch",
             "expression": "CALCULATE(SUM('fact_orders_economics'[refund_gmv]), 'fact_orders_economics'[since_launch] = 1)",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "Net GMV Since Launch",
             "expression": "CALCULATE(SUM('fact_orders_economics'[net_gmv]), 'fact_orders_economics'[since_launch] = 1)",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "AOV Since Launch",
             "expression": "DIVIDE([Gross GMV Since Launch], [Orders Since Launch], 0)",
-            "formatString": "₹#,##0.00"
+            "formatString": "#,##0.00"
           },
           {
             "name": "Night Share %",
@@ -1044,7 +1044,7 @@
           {
             "name": "Night AOV",
             "expression": "DIVIDE(CALCULATE([Gross GMV Since Launch], 'fact_orders_economics'[is_night] = 1), [Night Orders], 0)",
-            "formatString": "₹#,##0.00"
+            "formatString": "#,##0.00"
           },
           {
             "name": "On-Time % Since Launch",
@@ -1059,32 +1059,32 @@
           {
             "name": "Variable CM Since Launch",
             "expression": "CALCULATE(SUM('fact_orders_economics'[cm_before_store_cost_inr]), 'fact_orders_economics'[since_launch] = 1)",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "Night Variable CM",
             "expression": "CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 1)",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "Night Fixed Store Cost",
             "expression": "SUM('night_store_spine'[fixed_store_cost_inr])",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "Night Total CM",
             "expression": "[Night Variable CM] - [Night Fixed Store Cost]",
-            "formatString": "₹#,##0"
+            "formatString": "#,##0"
           },
           {
             "name": "Night CM per Order",
             "expression": "DIVIDE([Night Total CM], [Night Orders], 0)",
-            "formatString": "₹#,##0.00"
+            "formatString": "#,##0.00"
           },
           {
             "name": "Day CM per Order",
             "expression": "DIVIDE(CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 0), [Day Orders], 0)",
-            "formatString": "₹#,##0.00"
+            "formatString": "#,##0.00"
           },
           {
             "name": "Store-Nights",
@@ -1154,7 +1154,7 @@
           {
             "name": "Var CM per Assigned User",
             "expression": "DIVIDE([Night Variable CM], [Assigned Users], 0)",
-            "formatString": "₹#,##0.00"
+            "formatString": "#,##0.00"
           },
           {
             "name": "Worst Night City",

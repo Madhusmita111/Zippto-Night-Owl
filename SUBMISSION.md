@@ -2,7 +2,7 @@
 
 ## 1. "What you built, in 3 lines" (559 / 600 characters — paste into portal)
 
-> Built a deterministic ETL pipeline (340,249 raw -> 316,981 clean orders), 12 portable SQL queries, unified Midnight Slate Power BI (.pbip) & Streamlit dashboards (4 filters, 6 KPIs, local Ask-the-Data chat), and a 1-page CFO memo with AI judgment log. Fixed 3,702 duplicates, 102,224 UTC rows (12,071 flip Night/Day!), 13 city aliases & 1,461 mis-stamped refunds. Finding: Night loses ₹-6.32L due to fixed store costs & free delivery (novelty decayed +36.6% -> -0.03%, p=0.002). Ending waiver + 4->2 hubs in Gur/Hyd flips +₹46.8L/yr; 4-wk forecast MAPE 4.61%.
+> Built a deterministic ETL pipeline (340,249 raw -> 316,981 clean orders), 12 portable SQL queries, unified Midnight Slate Power BI (.pbip) & Streamlit dashboards (4 filters, 6 KPIs, local Ask-the-Data chat), and a 1-page CFO memo with AI judgment log. Fixed 3,702 duplicates, 102,224 UTC rows (12,071 flip Night/Day!), 13 city aliases & 1,461 mis-stamped refunds. Finding: Night loses -INR 6.32L due to fixed store costs & free delivery (novelty decayed +36.6% -> -0.03%, p=0.002). Ending waiver + 4->2 hubs in Gur/Hyd flips +INR 46.8L/yr; 4-wk forecast MAPE 4.61%.
 
 *(Exact length: **559 characters**, under the 600-character limit.)*
 

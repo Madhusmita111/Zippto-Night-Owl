@@ -82,13 +82,13 @@ def chart_1_waterfall(metrics: dict) -> None:
         ax.axhline(0, color=NAVY, linewidth=1.0)
         for idx, (b, v, bot) in enumerate(zip(bars, vals, bottoms)):
             if v == 0:
-                y_pos, va, txt = 4, "bottom", "₹0.0"
+                y_pos, va, txt = 4, "bottom", "INR 0.0"
             elif idx == 0:
-                y_pos, va, txt = bot + b.get_height() + 4, "bottom", f"₹{v:,.1f}"
+                y_pos, va, txt = bot + b.get_height() + 4, "bottom", f"INR {v:,.1f}"
             elif v > 0:
-                y_pos, va, txt = bot + b.get_height() + 4, "bottom", f"+₹{v:,.1f}"
+                y_pos, va, txt = bot + b.get_height() + 4, "bottom", f"+INR {v:,.1f}"
             else:
-                y_pos, va, txt = bot - 4, "top", f"−₹{abs(v):,.1f}"
+                y_pos, va, txt = bot - 4, "top", f"−INR {abs(v):,.1f}"
             ax.text(b.get_x() + b.get_width() / 2, y_pos, txt, ha="center", va=va,
                     fontsize=9.5, fontweight="bold", color=NAVY if v >= 0 else RED)
         ax.set_title(title, pad=12)
@@ -96,10 +96,10 @@ def chart_1_waterfall(metrics: dict) -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    axes[0].set_ylabel("₹ per Delivered Order")
-    fig.suptitle("Night Orders Make +₹48.7 Variable CM — Fixed Store Cost Turns Them to −₹21.5/Order",
+    axes[0].set_ylabel("INR per Delivered Order")
+    fig.suptitle("Night Orders Make +INR 48.7 Variable CM — Fixed Store Cost Turns Them to −INR 21.5/Order",
                  fontsize=14, fontweight="bold", color=NAVY, y=1.03)
-    fig.text(0.01, -0.04, "*Includes all 896 night store-nights (16 night-enabled stores × 56 nights × ₹2,300 = ₹20.61L).",
+    fig.text(0.01, -0.04, "*Includes all 896 night store-nights (16 night-enabled stores × 56 nights × INR 2,300 = INR 20.61L).",
              fontsize=8.5, color=SLATE)
     save(fig, "01_unit_economics_waterfall.png")
 
@@ -117,7 +117,7 @@ def chart_2_city_density(metrics: dict) -> None:
     bars = ax1.barh(df["city"], df["cm_per_night_order_inr"], color=colors, height=0.58)
     ax1.axvline(0, color=NAVY, linewidth=1.0)
     for b, row in zip(bars, df.itertuples()):
-        lbl = f"−₹{abs(row.cm_per_night_order_inr):.2f}/ord  (−₹{abs(row.total_night_cm_inr)/1e5:.2f}L)"
+        lbl = f"−INR {abs(row.cm_per_night_order_inr):.2f}/ord  (−INR {abs(row.total_night_cm_inr)/1e5:.2f}L)"
         if row.cm_per_night_order_inr < -30:
             ax1.text(b.get_width() + 1.5, b.get_y() + b.get_height() / 2,
                      lbl, va="center", ha="left", fontsize=8.6, fontweight="bold", color="white")
@@ -125,14 +125,14 @@ def chart_2_city_density(metrics: dict) -> None:
             ax1.text(b.get_width() - 1.5, b.get_y() + b.get_height() / 2,
                      lbl, va="center", ha="right", fontsize=8.6, fontweight="bold", color=NAVY)
     ax1.set_xlim(-60, 4)
-    ax1.set_xlabel("Contribution Margin per Night Order (₹)")
+    ax1.set_xlabel("Contribution Margin per Night Order (INR)")
     ax1.set_title("Night CM/Order by City", pad=10)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
 
     # Right: Orders per store-night vs breakeven lines
     bars2 = ax2.barh(df["city"], df["orders_per_store_night"], color=[RED if v < 30 else BLUE for v in df["orders_per_store_night"]], height=0.58)
-    ax2.axvline(be_ctrl, color=TEAL, linestyle="--", linewidth=1.8, label=f"Breakeven w/ ₹25 fee ({be_ctrl:.1f}/night)")
+    ax2.axvline(be_ctrl, color=TEAL, linestyle="--", linewidth=1.8, label=f"Breakeven w/ INR 25 fee ({be_ctrl:.1f}/night)")
     ax2.axvline(be_curr, color=NAVY, linestyle=":", linewidth=1.8, label=f"Breakeven current mix ({be_curr:.1f}/night)")
     for b, v in zip(bars2, df["orders_per_store_night"]):
         ax2.text(v + 0.8, b.get_y() + b.get_height() / 2, f"{v:.1f}", va="center", fontsize=9.5, fontweight="bold", color=NAVY)
@@ -143,7 +143,7 @@ def chart_2_city_density(metrics: dict) -> None:
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
-    fig.suptitle("Hyderabad & Gurugram Lose ~₹51–52/Order Purely From Low Store-Night Density",
+    fig.suptitle("Hyderabad & Gurugram Lose ~INR 51–52/Order Purely From Low Store-Night Density",
                  fontsize=14, fontweight="bold", color=NAVY, y=1.03)
     save(fig, "02_city_night_pnl_breakeven.png")
 
@@ -167,15 +167,15 @@ def chart_3_hourly_curve() -> None:
     ax2 = ax1.twinx()
     valid = h.dropna(subset=["cm_after_store_inr"])
     ax2.plot(valid["order_hour_ist"], valid["cm_after_store_inr"], color=NAVY, marker="o", linewidth=2.2,
-             markersize=5, label="CM/Order after store cost (₹)")
+             markersize=5, label="CM/Order after store cost (INR)")
     ax2.plot(valid["order_hour_ist"], valid["cm_before_store_inr"], color=TEAL, linestyle="--", linewidth=1.6,
-             label="CM/Order before store cost (₹)")
+             label="CM/Order before store cost (INR)")
     ax2.axhline(0, color=RED, linestyle="-", linewidth=0.9, alpha=0.7)
-    ax2.set_ylabel("Contribution Margin per Order (₹)", color=NAVY)
+    ax2.set_ylabel("Contribution Margin per Order (INR)", color=NAVY)
     ax2.set_ylim(-40, 122)
 
     ax1.axvspan(-0.5, 3.5, color=RED, alpha=0.06)
-    ax1.text(1.5, 13400, "Night Owl\n00–04 IST\n(₹58 rider)", ha="center", va="top",
+    ax1.text(1.5, 13400, "Night Owl\n00–04 IST\n(INR 58 rider)", ha="center", va="top",
              fontsize=8.5, fontweight="bold", color=RED)
     ax1.text(4.5, 3000, "Closed\n04–06", ha="center", va="bottom", fontsize=8, color=MUTED)
 
@@ -184,7 +184,7 @@ def chart_3_hourly_curve() -> None:
     ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=3, fontsize=8.8)
     ax1.spines["top"].set_visible(False)
     ax2.spines["top"].set_visible(False)
-    ax1.set_title("Hourly Profitability Curve: Steep Midnight Drop-Off Against Flat ₹58 Rider & Store Costs",
+    ax1.set_title("Hourly Profitability Curve: Steep Midnight Drop-Off Against Flat INR 58 Rider & Store Costs",
                   fontsize=13.5, fontweight="bold", color=NAVY, pad=14)
     save(fig, "03_hourly_profitability_curve.png")
 
@@ -194,7 +194,7 @@ def chart_4_experiment(metrics: dict) -> None:
     es = metrics["experiment_stats"]
     fig, axes = plt.subplots(1, 3, figsize=(12.6, 4.4))
 
-    groups = ["Control\n(₹25 Fee)", "Free Delivery\n(₹0 Fee)"]
+    groups = ["Control\n(INR 25 Fee)", "Free Delivery\n(INR 0 Fee)"]
     c_colors = [NAVY, BLUE]
 
     # Panel 1: Orders / user
@@ -219,16 +219,16 @@ def chart_4_experiment(metrics: dict) -> None:
     vals3 = [es["cm_before_store_per_user_ctrl"], es["cm_before_store_per_user_treat"]]
     b3 = axes[2].bar(groups, vals3, color=[TEAL, RED], width=0.55)
     for b, v in zip(b3, vals3):
-        axes[2].text(b.get_x() + b.get_width()/2, v + 1.2, f"₹{v:.2f}", ha="center", fontsize=10, fontweight="bold", color=NAVY)
+        axes[2].text(b.get_x() + b.get_width()/2, v + 1.2, f"INR {v:.2f}", ha="center", fontsize=10, fontweight="bold", color=NAVY)
     axes[2].set_ylim(0, 50)
-    axes[2].set_title("Variable CM / User (before store)\n−₹12.48/user (p = 5.5e-48)", pad=10)
-    axes[2].set_ylabel("₹ per Assigned User")
+    axes[2].set_title("Variable CM / User (before store)\n−INR 12.48/user (p = 5.5e-48)", pad=10)
+    axes[2].set_ylabel("INR per Assigned User")
 
     for ax in axes:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    fig.suptitle(f"Free Delivery Drove +{es['lift_pct']:.2f}% More Orders — at ₹−129.20 Margin Cost per Incremental Order",
+    fig.suptitle(f"Free Delivery Drove +{es['lift_pct']:.2f}% More Orders — at −INR 129.20 Margin Cost per Incremental Order",
                  fontsize=13.5, fontweight="bold", color=NAVY, y=1.04)
     fig.text(0.01, -0.05, f"Randomized n = {es['n_free_delivery']:,} Free Delivery vs {es['n_control']:,} Control  |  SRM p = {es['srm_p_value']:.3f}  |  City balance p = {es['city_balance_p_value']:.3f}  |  Day cannibalization p = {es['day_orders_diff_p_value']:.3f}",
              fontsize=8.5, color=SLATE)
@@ -277,13 +277,13 @@ def chart_6_habit_and_trend() -> None:
     })
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12.2, 4.5))
-    ax1.plot(d02["week_num"], d02["night_cm_per_order_inr"], marker="o", color=RED, linewidth=2.3, label="CM/Order (₹)")
+    ax1.plot(d02["week_num"], d02["night_cm_per_order_inr"], marker="o", color=RED, linewidth=2.3, label="CM/Order (INR)")
     ax1.set_xticks(d02["week_num"])
     ax1.set_xticklabels([f"Wk {w}" for w in d02["week_num"]])
     ax1.set_ylim(-30, -10)
-    ax1.set_ylabel("Night CM per Order (₹)", color=RED)
+    ax1.set_ylabel("Night CM per Order (INR)", color=RED)
     for w, cm in zip(d02["week_num"], d02["night_cm_per_order_inr"]):
-        ax1.text(w, cm + 0.8, f"−₹{abs(cm):.1f}", ha="center", fontsize=8.3, fontweight="bold", color=RED)
+        ax1.text(w, cm + 0.8, f"−INR {abs(cm):.1f}", ha="center", fontsize=8.3, fontweight="bold", color=RED)
     ax1.set_title("Weekly Night CM/Order (Post-Launch)", pad=10)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)

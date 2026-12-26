@@ -51,7 +51,7 @@ Refunded GMV Since Launch =
 Night Share % =
     DIVIDE([Night Orders], [Orders Since Launch], 0)
 
-// [Q04] Average Order Value (GMV) -> Night ₹475.08 | Day ₹575.30
+// [Q04] Average Order Value (GMV) -> Night INR 475.08 | Day INR 575.30
 AOV Since Launch =
     DIVIDE([Gross GMV Since Launch], [Orders Since Launch], 0)
 
@@ -97,19 +97,19 @@ Variable CM Since Launch =
 Night Variable CM =
     CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 1)
 
-// Total Fixed Night Store Cost (ALL 896 store-nights = ₹2,060,800)
+// Total Fixed Night Store Cost (ALL 896 store-nights = INR 2,060,800)
 Night Fixed Store Cost =
     SUM('night_store_spine'[fixed_store_cost_inr])
 
-// Total Night CM -> ₹-631,513.43 (HYD: -263,896 | GUR: -265,380 | MUM: -84,422 | BLR: -17,816)
+// Total Night CM -> -INR 631,513.43 (HYD: -263,896 | GUR: -265,380 | MUM: -84,422 | BLR: -17,816)
 Night Total CM =
     [Night Variable CM] - [Night Fixed Store Cost]
 
-// Night CM / Order -> ₹-21.52 (HYD: -52.14 | GUR: -50.65 | MUM: -9.41 | BLR: -1.77)
+// Night CM / Order -> -INR 21.52 (HYD: -52.14 | GUR: -50.65 | MUM: -9.41 | BLR: -1.77)
 Night CM per Order =
     DIVIDE([Night Total CM], [Night Orders], 0)
 
-// Day CM / Order -> ₹97.17
+// Day CM / Order -> INR 97.17
 Day CM per Order =
     DIVIDE(
         CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 0),
@@ -117,7 +117,7 @@ Day CM per Order =
         0
     )
 
-// Store-Night Density & Breakeven -> 32.75 avg | 37.11 BE w/ ₹25 fee | 47.22 BE current
+// Store-Night Density & Breakeven -> 32.75 avg | 37.11 BE w/ INR 25 fee | 47.22 BE current
 Store-Nights =
     COUNTROWS('night_store_spine')
 

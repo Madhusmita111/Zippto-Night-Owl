@@ -1,6 +1,6 @@
 # Zippto Night Owl — Are Late-Night Orders Making or Losing Money?
 
-> **Executive Verdict:** Late-night orders (`00:00–04:00 IST`) lose **-6,31,513 (-21.52/order)** over the first 8 weeks, **yet generate +₹48.71/order variable margin** *before* fixed night store costs (`₹20.61L` across 896 store-nights). **Do NOT shut Night Owl down.** End the ₹0 free-delivery waiver (its lift was pure novelty that decayed from **`+36.6%` in Wk 9 → `−0.03%` in Wk 16**, *p* = `0.0022`) and consolidate **Gurugram & Hyderabad from 4 → 2 overnight hubs each** to swing **₹−6.32L → +₹0.88L per 8 weeks (+46.76L/yr annualized)**, even after a 10% attrition haircut.
+> **Executive Verdict:** Late-night orders (`00:00–04:00 IST`) lose **−INR 6,31,513 (−INR 21.52/order)** over the first 8 weeks, **yet generate +INR 48.71/order variable margin** *before* fixed night store costs (`INR 20.61L` across 896 store-nights). **Do NOT shut Night Owl down.** End the INR 0 free-delivery waiver (its lift was pure novelty that decayed from **`+36.6%` in Wk 9 → `−0.03%` in Wk 16**, *p* = `0.0022`) and consolidate **Gurugram & Hyderabad from 4 → 2 overnight hubs each** to swing **−INR 6.32L → +INR 0.88L per 8 weeks (+INR 46.76L/yr annualized)**, even after a 10% attrition haircut.
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-38BDF8?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![SQL](https://img.shields.io/badge/SQL-SQLite%203.35%2B%20%2F%20DuckDB-34D399?style=flat-square)](sql/12_questions.sql)
@@ -9,19 +9,19 @@
 
 ---
 
-##  Deliverables
+## 🔗 Deliverables
 
 | Deliverable | Link / Location | Access |
 |---|---|---|
 | **Live Dashboard (Streamlit + Plotly)** | [https://zippto-night-owl-da.streamlit.app](https://zippto-night-owl-da.streamlit.app) | Opens without login |
-| **Power BI Project** | [`power_bi/ZipptoNightOwl.pbip`](power_bi/ZipptoNightOwl.pbip) | Power BI Desktop / Publish to Web |
-| **1-Page CFO Memo & Complete Report** | [`reports/cfo_memo.md`](reports/cfo_memo.md) · [`reports/cfo_memo.html`](reports/cfo_memo.html) | Self-contained (`1.0 MB`, all charts & SQL embedded) |
+| **Power BI Project (`.pbip`)** | [`power_bi/ZipptoNightOwl.pbip`](power_bi/ZipptoNightOwl.pbip) (13 tables, 4 pages, 48 visuals, Midnight Slate theme) | Local Power BI Desktop / Publish to Web |
+| **1-Page CFO Memo & Complete PDF Report** | [`reports/cfo_memo.md`](reports/cfo_memo.md) · [`reports/cfo_memo.html`](reports/cfo_memo.html) *(Ctrl+P → Save as PDF)* | Self-contained (`1.0 MB`, all charts & SQL embedded) |
 | **Q1–Q12 Answer Table & SQL** | [`outputs/answer_table.md`](outputs/answer_table.md) · [`sql/12_questions.sql`](sql/12_questions.sql) · [`sql/deep_dives.sql`](sql/deep_dives.sql) | Portable ANSI SQL (SQLite 3.35+ / DuckDB) |
 | **Analysis Notebook** | [`notebooks/zippto_night_owl_analysis.ipynb`](notebooks/zippto_night_owl_analysis.ipynb) | All 7 code cells verified error-free |
 
 ---
 
-##  System Architecture
+## 🏗️ System Architecture
 
 ```mermaid
 flowchart LR
@@ -34,7 +34,7 @@ flowchart LR
     subgraph ETL["2. Deterministic ETL (src/build_warehouse.py)"]
         N["Normalize<br/>• Explicit string schema<br/>• UTC→IST (+05:30) fix<br/>• 13→4 city aliases"]
         DD["Deduplicate & Link<br/>• Total sort key on order_id<br/>• Drop is_test=TRUE<br/>• Parent join for -R refunds"]
-        SP["Store-Night Spine<br/>16 stores × 56 nights<br/>= 896 rows (₹20.61L)"]
+        SP["Store-Night Spine<br/>16 stores × 56 nights<br/>= 896 rows (INR 20.61L)"]
         QA["Hard QA Assertions<br/>Row conservation · PK unique<br/>0 orphan refunds · MD5 hash"]
     end
 
@@ -71,7 +71,7 @@ flowchart LR
 
 ---
 
-##  M1. Before & After Dataset Audit
+## 🧹 M1. Before & After Dataset Audit
 
 ### Raw → Clean Funnel (`340,249` → `316,981` delivered orders)
 
@@ -92,7 +92,7 @@ flowchart TD
 | **City spelling drift** | **13 raw strings** (`Bombay`, `mumbai`, `bengaluru `, `Bangalore`, `BLR`, `Gurgaon`, `gurugram`, `hyderabad `, `Hyd`, + 4 clean) | **102,360** non-canonical rows | Explicit trimmed lowercase mapping dictionary; cross-checked 100% against `stores.csv` | **4 canonical cities** (`Bengaluru`, `Mumbai`, `Gurugram`, `Hyderabad`) |
 | **Refund timestamp trap (`-R` rows)** | Negative GMV rows linked by `-R` suffix with offset timestamps (**1,461 stamped pre-launch at 00–04 IST!**) | **10,005** unique refunds (`10,128` raw) | **Never** filter refunds by their own `created_at`; `LEFT JOIN` via `REPLACE(order_id, '-R', '')` so refunds inherit parent date, city & night flag | **0 orphan refunds**; 100% linked to parent delivered order |
 | **Test orders** | Internal QA orders flagged `is_test = TRUE` | **900** unique (`917` raw: `886` DELIV, `31` CANC) | Separated to `test_audit` before metric aggregation | **0** test orders in clean tables |
-| **Zero-order store-nights** | Risk of dropping quiet store-nights in fixed-cost allocation | **16 stores × 56 nights = 896** | Built complete `CROSS JOIN` `night_store_spine` (`₹2,300/store/night`) | **896** store-nights charged (`₹20,60,800`; `0` empty nights) |
+| **Zero-order store-nights** | Risk of dropping quiet store-nights in fixed-cost allocation | **16 stores × 56 nights = 896** | Built complete `CROSS JOIN` `night_store_spine` (`INR 2,300/store/night`) | **896** store-nights charged (`INR 20,60,800`; `0` empty nights) |
 
 ### Why UTC → IST Conversion Matters for a Midnight Window
 
@@ -109,19 +109,19 @@ If you forget to convert UTC (`legacy_pos`) to IST (`+05:30`), **`12,071` post-l
 
 ---
 
-##  Q1–Q12 Official Answer Table
+## ✅ Q1–Q12 Official Answer Table
 
 All portable ANSI SQL queries live in [`sql/12_questions.sql`](sql/12_questions.sql) (and printed in full in [`reports/cfo_memo.html`](reports/cfo_memo.html) Appendix B).
 
 | # | Business Question | Verified Answer |
 |---|---|---|
 | **Q1** | Delivered orders after cleaning (all 16 weeks) | **316,981** delivered orders |
-| **Q2** | Net GMV (GMV − refunds) by city since launch, ranked | **#1 Bengaluru:** ₹32,123,771.74 (33.8%) · **#2 Mumbai:** ₹29,164,027.49 (30.7%) · **#3 Gurugram:** ₹17,017,372.66 (17.9%) · **#4 Hyderabad:** ₹16,815,852.52 (17.7%) |
+| **Q2** | Net GMV (GMV − refunds) by city since launch, ranked | **#1 Bengaluru:** INR 32,123,771.74 (33.8%) · **#2 Mumbai:** INR 29,164,027.49 (30.7%) · **#3 Gurugram:** INR 17,017,372.66 (17.9%) · **#4 Hyderabad:** INR 16,815,852.52 (17.7%) |
 | **Q3** | Share of orders since launch that are night orders (%) | **16.89%** (29,343 of 173,726) |
-| **Q4** | Average order value (GMV) of night and day orders | **Night:** ₹475.08 · **Day:** ₹575.30 *(17.4% smaller night basket)* |
+| **Q4** | Average order value (GMV) of night and day orders | **Night:** INR 475.08 · **Day:** INR 575.30 *(17.4% smaller night basket)* |
 | **Q5** | On-time % (delivered ≤ promised minutes) | **Night:** 80.31% *(15-min SLA)* · **Day:** 66.58% *(10-min SLA)* |
-| **Q6** | Contribution margin per order (incl. 0-order store-nights) | **Night:** ₹−21.52 *(+₹48.71 var. − ₹70.23 store fixed)* · **Day:** ₹97.17 *(0 zero-order nights of 896)* |
-| **Q7** | City with most negative CM per night order | **Hyderabad:** ₹−52.14/order *(₹−263,896 total; Gurugram: ₹−50.65/order & ₹−265,380 total)* |
+| **Q6** | Contribution margin per order (incl. 0-order store-nights) | **Night:** −INR 21.52 *(+INR 48.71 var. − INR 70.23 store fixed)* · **Day:** INR 97.17 *(0 zero-order nights of 896)* |
+| **Q7** | City with most negative CM per night order | **Hyderabad:** −INR 52.14/order *(−INR 263,896 total; Gurugram: −INR 50.65/order & −INR 265,380 total)* |
 | **Q8** | Night repeat rate (% with 2+ night orders) | **85.72%** (7,687 of 8,968 night customers; avg 3.27 orders) |
 | **Q9** | Refund rate (refunded GMV as % of GMV) | **Night:** 2.72% *(4.62% of orders)* · **Day:** 1.81% *(2.99% of orders)* |
 | **Q10** | Duplicate order rows removed | **3,702** duplicate `order_id` rows (`1,133` exact full-row + `2,569` format-variant) |
@@ -130,17 +130,17 @@ All portable ANSI SQL queries live in [`sql/12_questions.sql`](sql/12_questions.
 
 ---
 
-##  M2. Unit Economics & Turnaround Model
+## 💰 M2. Unit Economics & Turnaround Model
 
 ### Hour-Band Margin Build-Up (Post-Launch)
 
-| Hour Band (IST) | Orders | AOV (₹) | Var. CM / Ord (₹) | Fixed Store / Ord (₹) | **CM / Order (₹)** | On-Time % | Refund GMV % |
+| Hour Band (IST) | Orders | AOV (INR) | Var. CM / Ord (INR) | Fixed Store / Ord (INR) | **CM / Order (INR)** | On-Time % | Refund GMV % |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **00–04 Night** | 29,343 | ₹475.08 | +₹48.71 | ₹70.23 | **₹−21.52** | 80.31% | 2.72% |
-| 06–12 Morning | 30,545 | ₹573.51 | +₹97.61 | ₹0.00 | **+₹97.61** | 66.46% | 1.88% |
-| 12–18 Afternoon | 49,634 | ₹577.25 | +₹98.42 | ₹0.00 | **+₹98.42** | 66.91% | 1.79% |
-| 18–22 Evening Peak | 49,548 | ₹574.40 | +₹97.77 | ₹0.00 | **+₹97.77** | 66.11% | 1.78% |
-| 22–24 Late Eve | 14,656 | ₹575.48 | +₹90.02 | ₹0.00 | **+₹90.02** | 67.34% | 1.85% |
+| **00–04 Night** | 29,343 | INR 475.08 | +INR 48.71 | INR 70.23 | **−INR 21.52** | 80.31% | 2.72% |
+| 06–12 Morning | 30,545 | INR 573.51 | +INR 97.61 | INR 0.00 | **+INR 97.61** | 66.46% | 1.88% |
+| 12–18 Afternoon | 49,634 | INR 577.25 | +INR 98.42 | INR 0.00 | **+INR 98.42** | 66.91% | 1.79% |
+| 18–22 Evening Peak | 49,548 | INR 574.40 | +INR 97.77 | INR 0.00 | **+INR 97.77** | 66.11% | 1.78% |
+| 22–24 Late Eve | 14,656 | INR 575.48 | +INR 90.02 | INR 0.00 | **+INR 90.02** | 67.34% | 1.85% |
 
 *(Hours `04:00–05:59 IST` have zero orders.)*
 
@@ -148,36 +148,36 @@ All portable ANSI SQL queries live in [`sql/12_questions.sql`](sql/12_questions.
 
 | Scenario | Night Stores | Bengaluru | Mumbai | Gurugram | Hyderabad | **8-Wk Total CM** | **Annualized Δ** |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| **Actual Baseline** (50% free deliv.) | 16 | ₹−17,816 | ₹−84,422 | ₹−2,65,380 | ₹−2,63,896 | **₹−6,31,513** | — |
-| **A: Restore ₹25 Fee** | 16 | **+₹75,460** | ₹−6,108 | ₹−2,26,478 | ₹−2,10,844 | **₹−3,67,970** | **+₹17.13L/yr** |
-| **B: + 4→2 Hubs Gur/Hyd (10% loss)** | 12 | **+₹75,460** | ₹−6,108 | **+₹2,250** | **+₹16,320** | **+₹87,922** | **+₹46.76L/yr** |
+| **Actual Baseline** (50% free deliv.) | 16 | −INR 17,816 | −INR 84,422 | −INR 2,65,380 | −INR 2,63,896 | **−INR 6,31,513** | — |
+| **A: Restore INR 25 Fee** | 16 | **+INR 75,460** | −INR 6,108 | −INR 2,26,478 | −INR 2,10,844 | **−INR 3,67,970** | **+INR 17.13L/yr** |
+| **B: + 4→2 Hubs Gur/Hyd (10% loss)** | 12 | **+INR 75,460** | −INR 6,108 | **+INR 2,250** | **+INR 16,320** | **+INR 87,922** | **+INR 46.76L/yr** |
 
 ![Unit Economics Waterfall](outputs/figures/01_unit_economics_waterfall.png)
 ![Store-Night Utilization Heatmap](outputs/figures/05_store_utilization_heatmap.png)
 
 ---
 
-##  M4. Experiment Readout & Novelty Decay
+## 🧪 M4. Experiment Readout & Novelty Decay
 
 Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city balance** (`χ² = 2.406`, ***p* = `0.493`**).
 
-| Metric | Free Delivery (₹0) | Control (₹25) | Lift % | 95% CI (Abs. Δ) | *p*-value |
+| Metric | Free Delivery (INR 0) | Control (INR 25) | Lift % | 95% CI (Abs. Δ) | *p*-value |
 |---|---:|---:|---:|---|---:|
 | Trial conversion (% ≥1 night ord) | 21.53% | 21.18% | +1.67% | `[−0.43, +1.14] pp` | `0.377` *(n.s.)* |
 | Frequency among buyers (ord/buyer) | 3.4685 | 3.0703 | +12.97% | `[+0.33, +0.47]` | `2.17e-29` |
 | ITT night orders / assigned user | 0.7467 | 0.6501 | **+14.85%** | `[+0.067, +0.126]` | `1.66e-10` |
-| Night AOV (₹ / order) | ₹475.54 | ₹474.54 | +0.21% | `[−₹4.19, +₹6.18]` | `0.707` *(n.s.)* |
-| Variable CM / night order (₹) | ₹37.26 | ₹61.99 | **−39.89%** | `[−₹25.86, −₹23.59]` | `< 1e-300` |
-| Variable CM / assigned user (₹) | ₹27.82 | ₹40.30 | **−30.96%** | `[−₹14.16, −₹10.80]` | `5.50e-48` |
+| Night AOV (INR / order) | INR 475.54 | INR 474.54 | +0.21% | `[−INR 4.19, +INR 6.18]` | `0.707` *(n.s.)* |
+| Variable CM / night order (INR) | INR 37.26 | INR 61.99 | **−39.89%** | `[−INR 25.86, −INR 23.59]` | `< 1e-300` |
+| Variable CM / assigned user (INR) | INR 27.82 | INR 40.30 | **−30.96%** | `[−INR 14.16, −INR 10.80]` | `5.50e-48` |
 | Day orders / user (spillover check) | 3.4539 | 3.4213 | +0.95% | `[−0.026, +0.091]` | `0.275` *(n.s.)* |
 
-**Key discovery — weekly novelty collapse (`−4.26 pp/wk`, *p* = `0.0022`):** Free-delivery lift decayed from **`+36.57%` (Wk 9) → `+27.19%` (Wk 10) → `+12.05%` (Wk 11) → `−0.03%` (Wk 16)**. By Week 16, waiving ₹25 yielded **zero incremental orders**.
+**Key discovery — weekly novelty collapse (`−4.26 pp/wk`, *p* = `0.0022`):** Free-delivery lift decayed from **`+36.57%` (Wk 9) → `+27.19%` (Wk 10) → `+12.05%` (Wk 11) → `−0.03%` (Wk 16)**. By Week 16, waiving INR 25 yielded **zero incremental orders**.
 
 ![Weekly Novelty Decay Curve](outputs/figures/07_novelty_decay_curve.png)
 
 ---
 
-##  Bonus Analyses
+## ⭐ Bonus Analyses (+30 Points)
 
 1. **Do night users order more during the day?** **No.** Post-launch day orders are virtually identical (`3.439` Night Adopters vs `3.437` Day-Only, *p* = `0.960`); pre→post DiD = `−0.053` (*p* = `0.089`); RCT day spillover *p* = `0.275`. Night orders are purely incremental (`6.711` vs `3.437` total).
 2. **4-Week Night Demand Forecast (Weeks 17–20):** OLS linear trend + day-of-week seasonality (`56` post-launch days). **Holdout backtest (Wk 15–16): `4.61%` daily MAPE** (`3.58%` 2-week total error). Forecasts **`13,433` orders** (`3,436 → 3,281/wk`), drifting down `−1.053` ord/day as novelty fades.
@@ -187,12 +187,12 @@ Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city bala
 
 ---
 
-## M7. AI Judgment (Honest Build Log)
+## 🤖 M7. AI Judgment (Honest Build Log)
 
 - **Where AI helped:** Rapidly profiled 340,249 raw rows (catching the `1,461` pre-launch night-stamped refunds & `2,569` cross-system format duplicates), scaffolded deterministic ETL assertions, portable ANSI SQL, Streamlit + Power BI PBIP definitions, and SciPy statistical tests.
 - **How I verified it:** Enforced hard row-conservation & zero-orphan assertions, verified identical MD5 (`1eb03d553b9c397b91510ba29e1c81df`) across two full rebuilds, cross-checked SQL vs pandas/SciPy, ran Streamlit `AppTest` on every page, visually inspected generated PNG charts, and validated 48/48 Power BI `queryRef`s against `model.bim`.
 - **Where AI was wrong (fixed during build):**
-  1. **Waterfall bar direction:** Plotted negative CM (`−₹21.5`) going *upward* above zero — caught visually and fixed.
+  1. **Waterfall bar direction:** Plotted negative CM (`−INR 21.5`) going *upward* above zero — caught visually and fixed.
   2. **Missed novelty decay on first pass:** Initial experiment readout reported only the 8-week average (`+14.85%`); adding the weekly cut uncovered the `+36.6% → −0.03%` collapse.
   3. **Power BI schema/type bugs:** Generated bracketed `sourceColumn: "[_Placeholder]"` on a calculated partition and typed `dim_stores.night_enabled` (`0/1`) as `type logical` — caught & fixed via live Power BI Desktop testing.
   4. **Slow SQLite join (`D04`):** Initial unindexed join via `SELECT DISTINCT` hung; fixed with a pre-aggregated CTE (`<1s`).
@@ -200,7 +200,7 @@ Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city bala
 
 ---
 
-## Repository Structure
+## 📂 Repository Structure
 
 ```text
 Zippto-Night-Owl/
@@ -236,7 +236,7 @@ Zippto-Night-Owl/
 
 ---
 
-##  Run Locally
+## 🚀 Run Locally
 
 ```bash
 pip install -r requirements.txt

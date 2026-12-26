@@ -54,7 +54,7 @@ st.markdown(
         }}
         .stApp {{ background-color: {CANVAS}; color: {INK}; }}
         header[data-testid="stHeader"] {{ background: transparent; }}
-        .block-container {{ max-width: 1320px; padding: 1.4rem 1.9rem 2.2rem 1.9rem; }}
+        .block-container {{ max-width: 100%; padding: 1.3rem 1.5rem 2.2rem 1.5rem; }}
 
         /* Slim dark navy sidebar rail contrasting clean light canvas */
         section[data-testid="stSidebar"] {{
@@ -411,7 +411,7 @@ def answer_data_question(query: str, data: dict) -> tuple[str, pd.DataFrame | No
         fc = rb["bonus_forecast_4wk"]
         return (
             f"**4-Week Forecast (Wk 17–20):** **{fc['total_4wk_forecast_orders']:,} night orders** "
-            f"(holdout MAPE = `{fc['backtest_wk15_16_daily_mape_pct']}%`). Status quo 4-wk loss ≈ **₹{fc['total_4wk_proj_cm_current_inr']:,.0f}**.",
+            f"(holdout MAPE = `{fc['backtest_wk15_16_daily_mape_pct']}%`). Status quo 4-wk loss ≈ **INR {fc['total_4wk_proj_cm_current_inr']:,.0f}**.",
             data["b2_wk"][["week_label", "forecast_orders", "ci95_low", "ci95_high", "proj_cm_current_inr", "proj_cm_turnaround_inr"]],
         )
     if any(k in q for k in ["day order", "daytime", "halo", "cannibal"]):
@@ -438,22 +438,22 @@ def answer_data_question(query: str, data: dict) -> tuple[str, pd.DataFrame | No
     if any(k in q for k in ["experiment", "free delivery", "control", "lift", "a/b", "q12", "aov"]):
         return (
             f"**Free delivery lift:** **+{es['lift_pct']:.2f}%** (`0.7467` vs `0.6501`, `p = {es['welch_p_value']:.2e}`). "
-            f"No effect on trial conversion (`p = 0.377`) or AOV (`p = 0.707`). Cost: **₹{es['incremental_cm_per_inc_order_inr']:.2f}/inc. order**.",
+            f"No effect on trial conversion (`p = 0.377`) or AOV (`p = 0.707`). Cost: **INR {es['incremental_cm_per_inc_order_inr']:.2f}/inc. order**.",
             data["m4_stats"][["metric", "treat", "ctrl", "lift_pct", "p_value"]],
         )
     if any(k in q for k in ["store", "sben", "shyd", "sgur", "smum"]):
         return (
-            "**Best store:** `SBEN01` (+₹0.25/ord, 46.2 ord/night). **Worst per-order:** `SHYD02` (−₹54.05/ord, 22.1 ord/night).",
+            "**Best store:** `SBEN01` (+INR 0.25/ord, 46.2 ord/night). **Worst per-order:** `SHYD02` (−INR 54.05/ord, 22.1 ord/night).",
             data["d03"][["city", "store_id", "night_orders", "avg_orders_per_night", "cm_after_store_per_order", "total_night_cm_inr"]],
         )
     if any(k in q for k in ["hour", "band", "peak", "morning", "evening"]):
         return (
-            "Night (`00–04 IST`) is the only negative band (−₹21.52/ord after store cost; +₹48.71 variable). Daytime earns +₹90 to +₹98/ord.",
+            "Night (`00–04 IST`) is the only negative band (−INR 21.52/ord after store cost; +INR 48.71 variable). Daytime earns +INR 90 to +INR 98/ord.",
             data["m2_hb"][["hour_band", "orders", "aov", "var_cm_ord", "cm_per_order", "on_time_pct", "refund_gmv_pct"]],
         )
     if any(k in q for k in ["city", "worst", "bengaluru", "mumbai", "gurugram", "hyderabad", "gmv", "q2", "q7"]):
         return (
-            "**Worst CM/night order:** **Hyderabad (`₹−52.14/ord`)**; Gurugram is `₹−50.65/ord` (`₹−2.65L` total). "
+            "**Worst CM/night order:** **Hyderabad (`−INR 52.14/ord`)**; Gurugram is `−INR 50.65/ord` (`−INR 2.65L` total). "
             "**GMV rank:** #1 Bengaluru · #2 Mumbai · #3 Gurugram · #4 Hyderabad.",
             pd.DataFrame(m["q07_city_night_cm"])[["city", "night_orders", "orders_per_store_night", "cm_per_night_order_inr", "total_night_cm_inr"]],
         )
@@ -466,7 +466,7 @@ def answer_data_question(query: str, data: dict) -> tuple[str, pd.DataFrame | No
         return "**On-time % (Q5):** Night **`80.31%`** (15-min SLA) vs Day **`66.58%`** (10-min SLA).", None
     if any(k in q for k in ["margin", "profit", "lose", "recommend", "cfo", "q6"]):
         return (
-            "**Recommendation:** Keep Night Owl, restore the ₹25 fee (novelty faded to 0% by Wk 16), and consolidate Gur & Hyd 4→2 hubs to swing **+₹46.8L/yr**.",
+            "**Recommendation:** Keep Night Owl, restore the INR 25 fee (novelty faded to 0% by Wk 16), and consolidate Gur & Hyd 4→2 hubs to swing **+INR 46.8L/yr**.",
             pd.DataFrame(m["q06_contribution_margin"])[["period", "orders", "net_rev_per_order_inr", "cm_before_store_cost_per_order_inr", "contribution_margin_per_order_inr"]],
         )
     return "Ask about **novelty decay**, **4-week forecast**, **daytime orders**, **worst city/store**, **experiment**, **UTC shift**, **duplicates**, **repeat**, or **refund rate**.", None
@@ -498,7 +498,7 @@ def main() -> None:
         sel_exp = st.selectbox(
             "Experiment",
             ["All users", "control", "free_delivery"],
-            format_func=lambda x: {"All users": "All users", "control": "Control (₹25)", "free_delivery": "Free delivery (₹0)"}[x],
+            format_func=lambda x: {"All users": "All users", "control": "Control (INR 25)", "free_delivery": "Free delivery (INR 0)"}[x],
         )
 
     # Filtered slices
@@ -520,8 +520,8 @@ def main() -> None:
     var_cm = float(f_post["cm_before_store_cost_inr"].sum())
     cm_ord = (var_cm - fixed_cost) / n_orders if n_orders else 0.0
     ontime = 100.0 * float(f_post["is_on_time"].mean()) if n_orders else 0.0
-    cust_cnt = f_post.groupby("customer_id").size()
-    repeat_pct = 100.0 * float((cust_cnt >= 2).mean()) if len(cust_cnt) else 0.0
+    night_cust = night_df.groupby("customer_id").size()
+    repeat_pct = 100.0 * float((night_cust >= 2).mean()) if len(night_cust) else 0.0
     night_share = 100.0 * len(night_df) / n_orders if n_orders else 0.0
 
     # =========================================================================
@@ -532,7 +532,7 @@ def main() -> None:
             f'<div class="top-row">'
             f'<div><div class="page-title">Analytics</div>'
             f'<div class="page-sub">28 Sep – 22 Nov 2026 · Wk {sel_weeks[0]}–{sel_weeks[1]} · {len(sel_cities)} cities · {sel_exp}</div></div>'
-            f'<div class="top-pill">Action: Keep &amp; Fix 2 Levers (+₹46.8L/yr)</div>'
+            f'<div class="top-pill">Action: Keep &amp; Fix 2 Levers (+INR 46.8L/yr)</div>'
             f'</div>',
             unsafe_allow_html=True,
         )
@@ -540,23 +540,23 @@ def main() -> None:
         # Row 1: 4 crisp white KPI pill cards (Sample #1)
         k1, k2, k3, k4 = st.columns(4, gap="medium")
         k1.markdown(kpi_pill("Ord", "Delivered Orders", f"{n_orders:,}", f"{len(night_df):,} night", "pill-neu", ""), unsafe_allow_html=True)
-        k2.markdown(kpi_pill("₹", "Average Order Value", f"₹{aov:,.0f}", "gross GMV / order", "pill-neu", "kpi-icon-amber"), unsafe_allow_html=True)
-        k3.markdown(kpi_pill("CM", "Margin / Order", f"₹{cm_ord:,.2f}", f"₹{(var_cm - fixed_cost)/1e5:,.2f}L total", "pill-pos" if cm_ord >= 0 else "pill-neg", "kpi-icon-green" if cm_ord >= 0 else "kpi-icon-rose"), unsafe_allow_html=True)
+        k2.markdown(kpi_pill("AOV", "Average Order Value", f"INR {aov:,.0f}", "gross GMV / order", "pill-neu", "kpi-icon-amber"), unsafe_allow_html=True)
+        k3.markdown(kpi_pill("CM", "Margin / Order", f"INR {cm_ord:,.2f}", f"INR {(var_cm - fixed_cost)/1e5:,.2f}L total", "pill-pos" if cm_ord >= 0 else "pill-neg", "kpi-icon-green" if cm_ord >= 0 else "kpi-icon-rose"), unsafe_allow_html=True)
         k4.markdown(kpi_pill("%", "On-Time SLA", f"{ontime:.1f}%", "within promised mins", "pill-pos", "kpi-icon-green"), unsafe_allow_html=True)
 
         st.markdown('<div class="gap"></div>', unsafe_allow_html=True)
 
         # Row 2: Hero coral card + City Donut + Store Density Progress Card (Sample #2 layout!)
-        r2_a, r2_b, r2_c = st.columns([1.1, 1.05, 1.0], gap="medium")
+        r2_a, r2_b, r2_c = st.columns([1.08, 1.04, 1.0], gap="small")
         with r2_a:
             st.markdown(
                 f'<div class="hero-card">'
                 f'<div><div class="hero-lbl">Net GMV (Since Launch)</div>'
-                f'<div class="hero-val">₹{net_gmv/1e7:.2f} Cr</div></div>'
+                f'<div class="hero-val">INR {net_gmv/1e7:.2f} Cr</div></div>'
                 f'<div class="hero-stats">'
                 f'<div><div class="hero-sl">Night Share</div><div class="hero-sv">{night_share:.1f}%</div></div>'
                 f'<div><div class="hero-sl">Repeat Rate</div><div class="hero-sv">{repeat_pct:.1f}%</div></div>'
-                f'<div><div class="hero-sl">Night Var CM</div><div class="hero-sv">+₹{night_df["cm_before_store_cost_inr"].mean() if len(night_df) else 0:.1f}</div></div>'
+                f'<div><div class="hero-sl">Night Var CM</div><div class="hero-sv">+INR {night_df["cm_before_store_cost_inr"].mean() if len(night_df) else 0:.1f}</div></div>'
                 f'</div></div>',
                 unsafe_allow_html=True,
             )
@@ -582,7 +582,7 @@ def main() -> None:
                         marker=dict(colors=ring_colors[:len(cg)], line=dict(color=CARD, width=2)),
                         textinfo="none",
                     ))
-                    fig_d.add_annotation(text=f"<b>₹{net_gmv/1e7:.1f}Cr</b>", x=0.5, y=0.5, showarrow=False, font=dict(size=12, color=INK))
+                    fig_d.add_annotation(text=f"<b>INR {net_gmv/1e7:.1f}Cr</b>", x=0.5, y=0.5, showarrow=False, font=dict(size=12, color=INK))
                     style_plot(fig_d, height=138)
                     fig_d.update_layout(showlegend=False, margin=dict(t=2, b=2, l=2, r=2))
                     st.plotly_chart(fig_d, width="stretch", config={"displayModeBar": False})
@@ -590,7 +590,7 @@ def main() -> None:
         with r2_c:
             with st.container(border=True):
                 st.markdown('<div class="sec-title">Store-Night Density</div>', unsafe_allow_html=True)
-                st.markdown('<div class="sec-sub">vs. 37.1 breakeven (₹25 fee)</div>', unsafe_allow_html=True)
+                st.markdown('<div class="sec-sub">vs. 37.1 BE (INR 25 fee)</div>', unsafe_allow_html=True)
                 cn = night_df.groupby("city", as_index=False).agg(orders=("order_id", "count"))
                 cs = sp_filt.groupby("city", as_index=False).agg(nights=("night_date_ist", "count"))
                 cd = cs.merge(cn, on="city", how="left").fillna(0)
@@ -608,9 +608,9 @@ def main() -> None:
             with st.container(border=True):
                 st.markdown('<div class="sec-title">Decision Highlights</div>', unsafe_allow_html=True)
                 st.markdown(
-                    act_row("#E6F9F0", "#047857", "01", "Variable margin is positive", "Before ₹20.61L fixed store cost (896 store-nights)", "+₹48.7/ord", "pill-pos")
-                    + act_row("#FFF1F2", "#BE123C", "02", "Free delivery was novelty only", "Lift faded +36.6% (Wk 9) → −0.03% (Wk 16), p=0.002", "₹−129 inc.", "pill-neg")
-                    + act_row("#FFF1E0", "#C2410C", "03", "Consolidate Gur & Hyd (4 → 2 hubs)", "84% of night losses come from ~23 ord/night density", "+₹46.8L/yr", "pill-pos")
+                    act_row("#E6F9F0", "#047857", "01", "Variable margin is positive", "Before INR 20.61L fixed store cost (896 store-nights)", "+INR 48.7/ord", "pill-pos")
+                    + act_row("#FFF1F2", "#BE123C", "02", "Free delivery was novelty only", "Lift faded +36.6% (Wk 9) → −0.03% (Wk 16), p=0.002", "−INR 129 inc.", "pill-neg")
+                    + act_row("#FFF1E0", "#C2410C", "03", "Consolidate Gur & Hyd (4 → 2 hubs)", "84% of night losses come from ~23 ord/night density", "+INR 46.8L/yr", "pill-pos")
                     + act_row("#F4F4F5", "#18181B", "04", "Habit is real, zero day halo", "85.7% repeat; day orders unchanged (p=0.96)", "85.7% rep.", "pill-neu"),
                     unsafe_allow_html=True,
                 )
@@ -648,9 +648,9 @@ def main() -> None:
                 fig_hb = go.Figure(go.Bar(
                     x=hb["hour_band"], y=hb["cm_per_order"],
                     marker=dict(color=[ROSE if v < 0 else AMBER for v in hb["cm_per_order"]], cornerradius=8),
-                    text=[f"₹{v:.1f}" for v in hb["cm_per_order"]], textposition="outside", textfont=dict(color=INK, size=10.5),
+                    text=[f"INR {v:.1f}" for v in hb["cm_per_order"]], textposition="outside", textfont=dict(color=INK, size=10.5),
                 ))
-                style_plot(fig_hb, height=235, ytitle="₹ / order")
+                style_plot(fig_hb, height=235, ytitle="INR / order")
                 fig_hb.update_layout(showlegend=False, yaxis=dict(range=[-38, 120], gridcolor=GRID))
                 st.plotly_chart(fig_hb, width="stretch", config={"displayModeBar": False})
 
@@ -667,7 +667,7 @@ def main() -> None:
                     marker=dict(color=[ROSE if v < be_ctrl else RAIL for v in cd["density"]], cornerradius=8),
                     text=[f"{v:.1f}" for v in cd["density"]], textposition="outside", textfont=dict(color=INK, size=10.5),
                 ))
-                fig_dn.add_vline(x=be_ctrl, line_dash="dash", line_color=EMERALD, annotation_text=f"₹25 BE ({be_ctrl})", annotation_font_color="#047857")
+                fig_dn.add_vline(x=be_ctrl, line_dash="dash", line_color=EMERALD, annotation_text=f"INR 25 BE ({be_ctrl})", annotation_font_color="#047857")
                 style_plot(fig_dn, height=235, xtitle="Avg orders / store-night")
                 fig_dn.update_layout(showlegend=False, xaxis=dict(range=[0, 56], gridcolor=GRID, showgrid=True))
                 st.plotly_chart(fig_dn, width="stretch", config={"displayModeBar": False})
@@ -705,8 +705,8 @@ def main() -> None:
         ek1, ek2, ek3, ek4 = st.columns(4, gap="medium")
         ek1.markdown(kpi_pill("8W", "8-Wk Avg Lift", f"+{es['lift_pct']:.2f}%", "0.7467 vs 0.6501", "pill-pos", "kpi-icon-green"), unsafe_allow_html=True)
         ek2.markdown(kpi_pill("W16", "Week 16 Lift", "−0.03%", "was +36.57% Wk 9", "pill-neg", "kpi-icon-rose"), unsafe_allow_html=True)
-        ek3.markdown(kpi_pill("AOV", "AOV Diff", "+₹0.99", "p = 0.707 (n.s.)", "pill-neu", "kpi-icon-amber"), unsafe_allow_html=True)
-        ek4.markdown(kpi_pill("₹", "CM / Inc. Order", f"₹{es['incremental_cm_per_inc_order_inr']:.2f}", f"−₹{abs(es['cm_diff_per_user']):.2f}/user", "pill-neg", "kpi-icon-rose"), unsafe_allow_html=True)
+        ek3.markdown(kpi_pill("AOV", "AOV Diff", "+INR 0.99", "p = 0.707 (n.s.)", "pill-neu", "kpi-icon-amber"), unsafe_allow_html=True)
+        ek4.markdown(kpi_pill("CM", "CM / Inc. Order", f"INR {es['incremental_cm_per_inc_order_inr']:.2f}", f"−INR {abs(es['cm_diff_per_user']):.2f}/user", "pill-neg", "kpi-icon-rose"), unsafe_allow_html=True)
 
         st.markdown('<div class="gap"></div>', unsafe_allow_html=True)
         e1, e2 = st.columns(2, gap="medium")
@@ -736,9 +736,9 @@ def main() -> None:
                 ct = d04[d04["experiment_group"] == "control"]
                 tr = d04[d04["experiment_group"] == "free_delivery"]
                 fig_ec = go.Figure()
-                fig_ec.add_trace(go.Bar(name="Control (₹25)", x=ct["city"], y=ct["cm_before_store_per_user_inr"], marker=dict(color=RAIL, cornerradius=7)))
-                fig_ec.add_trace(go.Bar(name="Free Delivery (₹0)", x=tr["city"], y=tr["cm_before_store_per_user_inr"], marker=dict(color=CORAL, cornerradius=7)))
-                style_plot(fig_ec, height=255, ytitle="₹ / assigned user")
+                fig_ec.add_trace(go.Bar(name="Control (INR 25)", x=ct["city"], y=ct["cm_before_store_per_user_inr"], marker=dict(color=RAIL, cornerradius=7)))
+                fig_ec.add_trace(go.Bar(name="Free Delivery (INR 0)", x=tr["city"], y=tr["cm_before_store_per_user_inr"], marker=dict(color=CORAL, cornerradius=7)))
+                style_plot(fig_ec, height=255, ytitle="INR / assigned user")
                 fig_ec.update_layout(barmode="group")
                 st.plotly_chart(fig_ec, width="stretch", config={"displayModeBar": False})
 
@@ -792,12 +792,12 @@ def main() -> None:
 
         q_cards = [
             ("Q1 · Delivered (16 wks)", f"{metrics['q01_cleaned_delivered_orders']:,}", "Cleaned unique", "pill-neu"),
-            ("Q2 · Net GMV rank", f"BLR ₹{q2['Bengaluru']/1e7:.2f}Cr", f"MUM {q2['Mumbai']/1e7:.2f} · GUR {q2['Gurugram']/1e7:.2f} · HYD {q2['Hyderabad']/1e7:.2f}", "pill-neu"),
+            ("Q2 · Net GMV rank", f"BLR INR {q2['Bengaluru']/1e7:.2f}Cr", f"MUM {q2['Mumbai']/1e7:.2f} · GUR {q2['Gurugram']/1e7:.2f} · HYD {q2['Hyderabad']/1e7:.2f}", "pill-neu"),
             ("Q3 · Night share", f"{q3['night_order_share_pct']:.2f}%", f"{int(q3['night_orders']):,} of {int(q3['total_orders_since_launch']):,}", "pill-neu"),
-            ("Q4 · AOV (Night | Day)", f"₹{q4['Night (00-04 IST)']:,.0f} | ₹{q4['Day (04-24 IST)']:,.0f}", "−17.4% night", "pill-neu"),
+            ("Q4 · AOV (Night | Day)", f"INR {q4['Night (00-04 IST)']:,.0f} | INR {q4['Day (04-24 IST)']:,.0f}", "−17.4% night", "pill-neu"),
             ("Q5 · On-time %", f"{q5['Night (00-04 IST)']:.1f}% | {q5['Day (04-24 IST)']:.1f}%", "15m vs 10m SLA", "pill-pos"),
-            ("Q6 · CM / order", f"₹{q6['Night (00-04 IST)']:.2f} | ₹{q6['Day (04-24 IST)']:.2f}", "Incl. 896 nights", "pill-neg"),
-            ("Q7 · Worst city", f"{q7_top['city']}", f"₹{q7_top['cm_per_night_order_inr']:.2f}/ord", "pill-neg"),
+            ("Q6 · CM / order", f"INR {q6['Night (00-04 IST)']:.2f} | INR {q6['Day (04-24 IST)']:.2f}", "Incl. 896 nights", "pill-neg"),
+            ("Q7 · Worst city", f"{q7_top['city']}", f"INR {q7_top['cm_per_night_order_inr']:.2f}/ord", "pill-neg"),
             ("Q8 · Repeat rate (2+)", f"{q8['night_repeat_rate_pct']:.2f}%", f"{int(q8['repeat_night_customers']):,} / {int(q8['night_customers']):,}", "pill-pos"),
             ("Q9 · Refund rate", f"{q9['Night (00-04 IST)']:.2f}% | {q9['Day (04-24 IST)']:.2f}%", "1.5× at night", "pill-neg"),
             ("Q10 · Duplicates removed", f"{int(q10['duplicate_order_rows_removed']):,}", f"{int(q10['exact_full_row_dups']):,} exact + {int(q10['variant_format_dups']):,} var.", "pill-neu"),
