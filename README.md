@@ -11,13 +11,13 @@
 
 ## Deliverables
 
-| Deliverable | Link / Location | Access |
-|---|---|---|
-| **Live Dashboard (Streamlit + Plotly)** | [https://zippto-night-owl-da.streamlit.app](https://zippto-night-owl-da.streamlit.app) | Opens without login |
+| Deliverable | Link / Location |
+|---|---|
+| **Live Dashboard (Streamlit + Plotly)** | [https://zippto-night-owl-da.streamlit.app](https://zippto-night-owl-da.streamlit.app)|
 | **Power BI Dashboard** | [`power_bi/ZipptoNightOwl.pbip`]([power_bi/ZipptoNightOwl.pbip](https://app.powerbi.com/view?r=eyJrIjoiOTEwM2JiZjctMWRiMy00Y2I0LWFhZGUtYjZhYzk5NmNmZWU0IiwidCI6ImUxNGU3M2ViLTUyNTEtNDM4OC04ZDY3LThmOWYyZTJkNWE0NiIsImMiOjEwfQ%3D%3D&pageName=ReportSectionOverview))|
 | **1-Page CFO Memo & Complete Report** | [`reports/cfo_memo.md`](reports/cfo_memo.md) · [`reports/cfo_memo.html`](reports/cfo_memo.html)|
 | **Q1–Q12 Answer Table & SQL** | [`outputs/answer_table.md`](outputs/answer_table.md) · [`sql/12_questions.sql`](sql/12_questions.sql) · [`sql/deep_dives.sql`](sql/deep_dives.sql) |
-| **Analysis Notebook** | [`notebooks/zippto_night_owl_analysis.ipynb`](notebooks/zippto_night_owl_analysis.ipynb) | All 7 code cells verified error-free |
+| **Analysis Notebook** | [`notebooks/zippto_night_owl_analysis.ipynb`](notebooks/zippto_night_owl_analysis.ipynb)|
 
 ---
 
