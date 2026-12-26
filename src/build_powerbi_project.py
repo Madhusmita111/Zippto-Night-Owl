@@ -408,6 +408,10 @@ def slicer(x: float, y: float, w: float, h: float, z: int, title: str, entity: s
         "objects": {
             "data": [{"properties": {"mode": {"expr": {"Literal": {"Value": "'Dropdown'"}}}}}],
             "header": [{"properties": {"show": {"expr": {"Literal": {"Value": "false"}}}}}],
+            "items": [{"properties": {
+                "fontColor": {"solid": {"color": {"expr": {"Literal": {"Value": f"'{TEXT}'"}}}}},
+                "background": {"solid": {"color": {"expr": {"Literal": {"Value": f"'{CARD}'"}}}}},
+            }}],
         },
         "vcObjects": _vc_obj(title),
     }
@@ -528,10 +532,10 @@ def slicer_bar(start_z: int = 2) -> list[dict]:
     """All 4 mandatory filters cleanly aligned in top-right (M5 rubric)."""
     # Right region x=560..1256 (696px total = 4 x 162px + 3 x 16px gaps)
     return [
-        slicer(560, 16, 162, 56, start_z, "City", "dim_city", "city"),
-        slicer(738, 16, 162, 56, start_z + 1, "Hour Band", "fact_orders_economics", "hour_band"),
-        slicer(916, 16, 162, 56, start_z + 2, "Week", "dim_date", "week_label"),
-        slicer(1094, 16, 162, 56, start_z + 3, "Experiment", "dim_experiment", "experiment_group"),
+        slicer(560, 12, 162, 64, start_z, "City", "dim_city", "city"),
+        slicer(738, 12, 162, 64, start_z + 1, "Hour Band", "fact_orders_economics", "hour_band"),
+        slicer(916, 12, 162, 64, start_z + 2, "Week", "dim_date", "week_label"),
+        slicer(1094, 12, 162, 64, start_z + 3, "Experiment", "dim_experiment", "experiment_group"),
     ]
 
 
