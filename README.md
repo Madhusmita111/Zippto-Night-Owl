@@ -15,8 +15,8 @@
 |---|---|---|
 | **Live Dashboard (Streamlit + Plotly)** | [https://zippto-night-owl-da.streamlit.app](https://zippto-night-owl-da.streamlit.app) | Opens without login |
 | **Power BI Project (`.pbip`)** | [`power_bi/ZipptoNightOwl.pbip`](power_bi/ZipptoNightOwl.pbip) (13 tables, 4 pages, 48 visuals, Midnight Slate theme) | Local Power BI Desktop / Publish to Web |
-| **1-Page CFO Memo & Complete PDF Report** | [`reports/cfo_memo.md`](reports/cfo_memo.md) · [`reports/cfo_memo.html`](reports/cfo_memo.html) *(Ctrl+P → Save as PDF)* | Self-contained (`1.0 MB`, all charts & SQL embedded) |
-| **Q1–Q12 Answer Table & SQL** | [`outputs/answer_table.md`](outputs/answer_table.md) · [`sql/12_questions.sql`](sql/12_questions.sql) · [`sql/deep_dives.sql`](sql/deep_dives.sql) | Portable ANSI SQL (SQLite 3.35+ / DuckDB) |
+| **1-Page CFO Memo & Complete Report** | [`reports/cfo_memo.md`](reports/cfo_memo.md) · [`reports/cfo_memo.html`](reports/cfo_memo.html)|
+| **Q1–Q12 Answer Table & SQL** | [`outputs/answer_table.md`](outputs/answer_table.md) · [`sql/12_questions.sql`](sql/12_questions.sql) · [`sql/deep_dives.sql`](sql/deep_dives.sql) |
 | **Analysis Notebook** | [`notebooks/zippto_night_owl_analysis.ipynb`](notebooks/zippto_night_owl_analysis.ipynb) | All 7 code cells verified error-free |
 
 ---
