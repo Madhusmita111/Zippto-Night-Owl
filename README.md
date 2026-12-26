@@ -9,7 +9,7 @@
 
 ---
 
-## 🔗 Deliverables
+## Deliverables
 
 | Deliverable | Link / Location | Access |
 |---|---|---|
@@ -21,7 +21,7 @@
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart LR
@@ -71,7 +71,7 @@ flowchart LR
 
 ---
 
-## 🧹 M1. Before & After Dataset Audit
+## M1. Before & After Dataset Audit
 
 ### Raw → Clean Funnel (`340,249` → `316,981` delivered orders)
 
@@ -109,7 +109,7 @@ If you forget to convert UTC (`legacy_pos`) to IST (`+05:30`), **`12,071` post-l
 
 ---
 
-## ✅ Q1–Q12 Official Answer Table
+## Q1–Q12 Official Answer Table
 
 All portable ANSI SQL queries live in [`sql/12_questions.sql`](sql/12_questions.sql) (and printed in full in [`reports/cfo_memo.html`](reports/cfo_memo.html) Appendix B).
 
@@ -130,7 +130,7 @@ All portable ANSI SQL queries live in [`sql/12_questions.sql`](sql/12_questions.
 
 ---
 
-## 💰 M2. Unit Economics & Turnaround Model
+## M2. Unit Economics & Turnaround Model
 
 ### Hour-Band Margin Build-Up (Post-Launch)
 
@@ -157,7 +157,7 @@ All portable ANSI SQL queries live in [`sql/12_questions.sql`](sql/12_questions.
 
 ---
 
-## 🧪 M4. Experiment Readout & Novelty Decay
+##  M4. Experiment Readout & Novelty Decay
 
 Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city balance** (`χ² = 2.406`, ***p* = `0.493`**).
 
@@ -177,7 +177,7 @@ Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city bala
 
 ---
 
-## ⭐ Bonus Analyses (+30 Points)
+## Bonus Analyses 
 
 1. **Do night users order more during the day?** **No.** Post-launch day orders are virtually identical (`3.439` Night Adopters vs `3.437` Day-Only, *p* = `0.960`); pre→post DiD = `−0.053` (*p* = `0.089`); RCT day spillover *p* = `0.275`. Night orders are purely incremental (`6.711` vs `3.437` total).
 2. **4-Week Night Demand Forecast (Weeks 17–20):** OLS linear trend + day-of-week seasonality (`56` post-launch days). **Holdout backtest (Wk 15–16): `4.61%` daily MAPE** (`3.58%` 2-week total error). Forecasts **`13,433` orders** (`3,436 → 3,281/wk`), drifting down `−1.053` ord/day as novelty fades.
@@ -187,7 +187,7 @@ Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city bala
 
 ---
 
-## 🤖 M7. AI Judgment (Honest Build Log)
+## M7. AI Judgment 
 
 - **Where AI helped:** Rapidly profiled 340,249 raw rows (catching the `1,461` pre-launch night-stamped refunds & `2,569` cross-system format duplicates), scaffolded deterministic ETL assertions, portable ANSI SQL, Streamlit + Power BI PBIP definitions, and SciPy statistical tests.
 - **How I verified it:** Enforced hard row-conservation & zero-orphan assertions, verified identical MD5 (`1eb03d553b9c397b91510ba29e1c81df`) across two full rebuilds, cross-checked SQL vs pandas/SciPy, ran Streamlit `AppTest` on every page, visually inspected generated PNG charts, and validated 48/48 Power BI `queryRef`s against `model.bim`.
@@ -200,7 +200,7 @@ Randomization passed **SRM** (`χ² = 0.915`, ***p* = `0.339`**) and **city bala
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 Zippto-Night-Owl/
@@ -236,7 +236,7 @@ Zippto-Night-Owl/
 
 ---
 
-## 🚀 Run Locally
+## Run Locally
 
 ```bash
 pip install -r requirements.txt
