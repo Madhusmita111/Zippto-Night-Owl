@@ -1,6 +1,6 @@
 # Zippto Night Owl — Are Late-Night Orders Making or Losing Money?
 
-> **Executive Verdict:** Late-night orders (`00:00–04:00 IST`) lose **₹−6,31,513 (₹−21.52/order)** over the first 8 weeks, **yet generate +₹48.71/order variable margin** *before* fixed night store costs (`₹20.61L` across 896 store-nights). **Do NOT shut Night Owl down.** End the ₹0 free-delivery waiver (its lift was pure novelty that decayed from **`+36.6%` in Wk 9 → `−0.03%` in Wk 16**, *p* = `0.0022`) and consolidate **Gurugram & Hyderabad from 4 → 2 overnight hubs each** to swing **₹−6.32L → +₹0.88L per 8 weeks (+₹46.76L/yr annualized)**, even after a 10% attrition haircut.
+> **Executive Verdict:** Late-night orders (`00:00–04:00 IST`) lose **-6,31,513 (-21.52/order)** over the first 8 weeks, **yet generate +₹48.71/order variable margin** *before* fixed night store costs (`₹20.61L` across 896 store-nights). **Do NOT shut Night Owl down.** End the ₹0 free-delivery waiver (its lift was pure novelty that decayed from **`+36.6%` in Wk 9 → `−0.03%` in Wk 16**, *p* = `0.0022`) and consolidate **Gurugram & Hyderabad from 4 → 2 overnight hubs each** to swing **₹−6.32L → +₹0.88L per 8 weeks (+46.76L/yr annualized)**, even after a 10% attrition haircut.
 
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-38BDF8?style=flat-square&logo=python&logoColor=white)](https://python.org)
 [![SQL](https://img.shields.io/badge/SQL-SQLite%203.35%2B%20%2F%20DuckDB-34D399?style=flat-square)](sql/12_questions.sql)
