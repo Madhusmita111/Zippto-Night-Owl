@@ -5,12 +5,12 @@ All queries live in [`sql/12_questions.sql`](../sql/12_questions.sql) as portabl
 | # | Business Question | Verified Answer |
 |---|---|---|
 | **Q1** | Delivered orders after cleaning (all 16 weeks) | 316,981 delivered orders |
-| **Q2** | Net GMV (GMV minus refunds) by city since launch, ranked | #1 Bengaluru: INR 32,123,771.74 | #2 Mumbai: INR 29,164,027.49 | #3 Gurugram: INR 17,017,372.66 | #4 Hyderabad: INR 16,815,852.52 |
+| **Q2** | Net GMV (GMV minus refunds) by city since launch, ranked | #1 Bengaluru: 32,123,771.74 | #2 Mumbai: 29,164,027.49 | #3 Gurugram: 17,017,372.66 | #4 Hyderabad: 16,815,852.52 |
 | **Q3** | Share of orders since launch that are night orders (%) | 16.89% (29,343 of 173,726) |
-| **Q4** | Average order value (GMV) of night and day orders since launch | Night: INR 475.08 | Day: INR 575.30 |
+| **Q4** | Average order value (GMV) of night and day orders since launch | Night: 475.08 | Day: 575.30 |
 | **Q5** | On-time % (delivered <= promised minutes) for night and day since launch | Night: 80.31% | Day: 66.58% |
-| **Q6** | Contribution margin per order for night and day since launch (incl. 0-order store-nights) | Night: -INR 21.52 | Day: INR 97.17 (0 zero-order store-nights of 896) |
-| **Q7** | City with most negative contribution margin per night order | Hyderabad at -INR 52.14/order (total -INR 263,896.17 across 5,061 orders) |
+| **Q6** | Contribution margin per order for night and day since launch (incl. 0-order store-nights) | Night: -21.52 | Day: 97.17 (0 zero-order store-nights of 896) |
+| **Q7** | City with most negative contribution margin per night order | Hyderabad at -52.14/order (total -263,896.17 across 5,061 orders) |
 | **Q8** | Night repeat rate (% of night customers placing 2+ night orders since launch) | 85.72% (7,687 of 8,968 night customers) |
 | **Q9** | Refund rate (refunded GMV as % of GMV) for night and day since launch | Night: 2.72% | Day: 1.81% |
 | **Q10** | Duplicate order rows removed | 3,702 duplicate order_id rows (1,133 exact full-row + 2,569 format-variant; DELIV: 3,477, REF: 123, CANC: 102) |
@@ -29,7 +29,7 @@ FROM clean_orders
 ```
 
 ### Q2: Net GMV (GMV minus refunds) by city since launch, ranked
-**Answer:** #1 Bengaluru: INR 32,123,771.74 | #2 Mumbai: INR 29,164,027.49 | #3 Gurugram: INR 17,017,372.66 | #4 Hyderabad: INR 16,815,852.52
+**Answer:** #1 Bengaluru: 32,123,771.74 | #2 Mumbai: 29,164,027.49 | #3 Gurugram: 17,017,372.66 | #4 Hyderabad: 16,815,852.52
 
 ```sql
 WITH city_gmv AS (
@@ -71,7 +71,7 @@ WHERE since_launch = 1
 ```
 
 ### Q4: Average order value (GMV) of night and day orders since launch
-**Answer:** Night: INR 475.08 | Day: INR 575.30
+**Answer:** Night: 475.08 | Day: 575.30
 
 ```sql
 SELECT
@@ -110,7 +110,7 @@ ORDER BY is_night DESC
 ```
 
 ### Q6: Contribution margin per order for night and day since launch (incl. 0-order store-nights)
-**Answer:** Night: -INR 21.52 | Day: INR 97.17 (0 zero-order store-nights of 896)
+**Answer:** Night: -21.52 | Day: 97.17 (0 zero-order store-nights of 896)
 
 ```sql
 -- Explicitly pulls total fixed night store cost from night_store_spine (ALL 896 store-nights,
@@ -147,11 +147,11 @@ SELECT
         2
     ) AS night_store_cost_per_order_inr,
     ROUND(
-        (oe.net_revenue_inr - oe.total_rider_cost_inr - oe.total_packaging_cost_inr) / oe.orders,
+       (oe.net_revenue_inr - oe.total_rider_cost_inr - oe.total_packaging_cost_inr) / oe.orders,
         2
     ) AS cm_before_store_cost_per_order_inr,
     ROUND(
-        (
+       (
             oe.net_revenue_inr
             - oe.total_rider_cost_inr
             - oe.total_packaging_cost_inr
@@ -174,7 +174,7 @@ ORDER BY oe.is_night DESC
 ```
 
 ### Q7: City with most negative contribution margin per night order
-**Answer:** Hyderabad at -INR 52.14/order (total -INR 263,896.17 across 5,061 orders)
+**Answer:** Hyderabad at -52.14/order (total -263,896.17 across 5,061 orders)
 
 ```sql
 WITH city_night_orders AS (
@@ -212,7 +212,7 @@ SELECT
     ROUND(cno.total_packaging_cost_inr / cno.night_orders, 2) AS packaging_per_order_inr,
     ROUND(csn.fixed_store_cost_inr / cno.night_orders, 2) AS store_cost_per_order_inr,
     ROUND(
-        (cno.net_revenue_inr - cno.total_rider_cost_inr - cno.total_packaging_cost_inr - csn.fixed_store_cost_inr)
+       (cno.net_revenue_inr - cno.total_rider_cost_inr - cno.total_packaging_cost_inr - csn.fixed_store_cost_inr)
         / cno.night_orders,
         2
     ) AS cm_per_night_order_inr,

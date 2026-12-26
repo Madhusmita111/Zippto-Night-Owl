@@ -279,7 +279,7 @@ def main() -> None:
     # Format human-readable answer table for Q1–Q12
     q2 = q_results["Q02"]
     q2_str = " | ".join(
-        f"#{int(r.city_rank)} {r.city}: INR {r.net_gmv_inr:,.2f}"
+        f"#{int(r.city_rank)} {r.city}: {r.net_gmv_inr:,.2f}"
         for r in q2.itertuples()
     )
     q3 = q_results["Q03"].iloc[0]
@@ -305,16 +305,16 @@ def main() -> None:
          f"{q3['night_order_share_pct']:.2f}% ({int(q3['night_orders']):,} of {int(q3['total_orders_since_launch']):,})",
          q12["Q03"]),
         ("Q4", "Average order value (GMV) of night and day orders since launch",
-         f"Night: INR {q4.loc['Night (00-04 IST)', 'aov_gmv_inr']:,.2f} | Day: INR {q4.loc['Day (04-24 IST)', 'aov_gmv_inr']:,.2f}",
+         f"Night: {q4.loc['Night (00-04 IST)', 'aov_gmv_inr']:,.2f} | Day: {q4.loc['Day (04-24 IST)', 'aov_gmv_inr']:,.2f}",
          q12["Q04"]),
         ("Q5", "On-time % (delivered <= promised minutes) for night and day since launch",
          f"Night: {q5.loc['Night (00-04 IST)', 'on_time_pct']:.2f}% | Day: {q5.loc['Day (04-24 IST)', 'on_time_pct']:.2f}%",
          q12["Q05"]),
         ("Q6", "Contribution margin per order for night and day since launch (incl. 0-order store-nights)",
-         f"Night: INR {q6.loc['Night (00-04 IST)', 'contribution_margin_per_order_inr']:,.2f} | Day: INR {q6.loc['Day (04-24 IST)', 'contribution_margin_per_order_inr']:,.2f} ({int(q6.loc['Night (00-04 IST)', 'zero_order_store_nights'])} zero-order store-nights of 896)",
+         f"Night: {q6.loc['Night (00-04 IST)', 'contribution_margin_per_order_inr']:,.2f} | Day: {q6.loc['Day (04-24 IST)', 'contribution_margin_per_order_inr']:,.2f} ({int(q6.loc['Night (00-04 IST)', 'zero_order_store_nights'])} zero-order store-nights of 896)",
          q12["Q06"]),
         ("Q7", "City with most negative contribution margin per night order",
-         f"{q7_worst['city']} at INR {q7_worst['cm_per_night_order_inr']:,.2f}/order (total INR {q7_worst['total_night_cm_inr']:,.2f} across {int(q7_worst['night_orders']):,} orders)",
+         f"{q7_worst['city']} at {q7_worst['cm_per_night_order_inr']:,.2f}/order (total {q7_worst['total_night_cm_inr']:,.2f} across {int(q7_worst['night_orders']):,} orders)",
          q12["Q07"]),
         ("Q8", "Night repeat rate (% of night customers placing 2+ night orders since launch)",
          f"{q8['night_repeat_rate_pct']:.2f}% ({int(q8['repeat_night_customers']):,} of {int(q8['night_customers']):,} night customers)",

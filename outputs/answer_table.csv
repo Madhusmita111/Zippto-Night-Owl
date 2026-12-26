@@ -2,7 +2,7 @@ id,question,answer,sql_query
 Q1,Delivered orders after cleaning (all 16 weeks),"316,981 delivered orders","SELECT
     COUNT(*) AS cleaned_delivered_orders
 FROM clean_orders"
-Q2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: INR 32,123,771.74 | #2 Mumbai: INR 29,164,027.49 | #3 Gurugram: INR 17,017,372.66 | #4 Hyderabad: INR 16,815,852.52","WITH city_gmv AS (
+Q2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: 32,123,771.74 | #2 Mumbai: 29,164,027.49 | #3 Gurugram: 17,017,372.66 | #4 Hyderabad: 16,815,852.52","WITH city_gmv AS (
     SELECT
         o.city,
         COUNT(*) AS delivered_orders,
@@ -32,7 +32,7 @@ Q3,Share of orders since launch that are night orders (%),"16.89% (29,343 of 173
     ROUND(100.0 * COUNT(*) FILTER (WHERE is_night = 1) / COUNT(*), 2) AS night_order_share_pct
 FROM clean_orders
 WHERE since_launch = 1"
-Q4,Average order value (GMV) of night and day orders since launch,Night: INR 475.08 | Day: INR 575.30,"SELECT
+Q4,Average order value (GMV) of night and day orders since launch,Night: 475.08 | Day: 575.30,"SELECT
     CASE WHEN is_night = 1 THEN 'Night (00-04 IST)' ELSE 'Day (04-24 IST)' END AS period,
     COUNT(*) AS delivered_orders,
     ROUND(SUM(gmv), 2) AS total_gmv_inr,
@@ -59,7 +59,7 @@ FROM clean_orders
 WHERE since_launch = 1
 GROUP BY is_night
 ORDER BY is_night DESC"
-Q6,Contribution margin per order for night and day since launch (incl. 0-order store-nights),Night: -INR 21.52 | Day: INR 97.17 (0 zero-order store-nights of 896),"-- Explicitly pulls total fixed night store cost from night_store_spine (ALL 896 store-nights,
+Q6,Contribution margin per order for night and day since launch (incl. 0-order store-nights),Night: -21.52 | Day: 97.17 (0 zero-order store-nights of 896),"-- Explicitly pulls total fixed night store cost from night_store_spine (ALL 896 store-nights,
 -- including any store-nights with 0 orders) so zero-order nights are never dropped!
 WITH order_economics AS (
     SELECT
@@ -93,11 +93,11 @@ SELECT
         2
     ) AS night_store_cost_per_order_inr,
     ROUND(
-        (oe.net_revenue_inr - oe.total_rider_cost_inr - oe.total_packaging_cost_inr) / oe.orders,
+       (oe.net_revenue_inr - oe.total_rider_cost_inr - oe.total_packaging_cost_inr) / oe.orders,
         2
     ) AS cm_before_store_cost_per_order_inr,
     ROUND(
-        (
+       (
             oe.net_revenue_inr
             - oe.total_rider_cost_inr
             - oe.total_packaging_cost_inr
@@ -117,7 +117,7 @@ SELECT
 FROM order_economics oe
 CROSS JOIN fixed_night_cost fnc
 ORDER BY oe.is_night DESC"
-Q7,City with most negative contribution margin per night order,"Hyderabad at -INR 52.14/order (total -INR 263,896.17 across 5,061 orders)","WITH city_night_orders AS (
+Q7,City with most negative contribution margin per night order,"Hyderabad at -52.14/order (total -263,896.17 across 5,061 orders)","WITH city_night_orders AS (
     SELECT
         o.city,
         COUNT(*) AS night_orders,
@@ -152,7 +152,7 @@ SELECT
     ROUND(cno.total_packaging_cost_inr / cno.night_orders, 2) AS packaging_per_order_inr,
     ROUND(csn.fixed_store_cost_inr / cno.night_orders, 2) AS store_cost_per_order_inr,
     ROUND(
-        (cno.net_revenue_inr - cno.total_rider_cost_inr - cno.total_packaging_cost_inr - csn.fixed_store_cost_inr)
+       (cno.net_revenue_inr - cno.total_rider_cost_inr - cno.total_packaging_cost_inr - csn.fixed_store_cost_inr)
         / cno.night_orders,
         2
     ) AS cm_per_night_order_inr,

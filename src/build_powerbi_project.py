@@ -43,9 +43,9 @@ def m_csv_expr(filename: str, col_types: list[tuple[str, str]]) -> list[str]:
     type_list = ", ".join(f'{{"{col}", {mtype}}}' for col, mtype in col_types)
     return [
         "let",
-        f'    Source = Csv.Document(File.Contents("{csv_path}"), [Delimiter=",", Columns={len(col_types)}, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),',
+        f'   Source = Csv.Document(File.Contents("{csv_path}"), [Delimiter=",", Columns={len(col_types)}, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),',
         '    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),',
-        f'    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{{type_list}}})',
+        f'   #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{{type_list}}})',
         "in",
         '    #"Changed Type"',
     ]
@@ -559,22 +559,22 @@ def build_report_json() -> dict:
         textbox(856, 196, 400, 504, 14, "CFO Decision & Evidence", [
             ("", MUTED, False),
             ("DECISION: Keep Night Owl, fix 2 levers", EMERALD, True),
-            ("End INR 0 free delivery & consolidate Gur/Hyd 4 → 2 hubs each.", TEXT_SEC, False),
+            ("End 0 free delivery & consolidate Gur/Hyd 4 → 2 hubs each.", TEXT_SEC, False),
             ("", MUTED, False),
             ("1. Variable margin is positive", SKY, True),
-            ("+INR 48.71/order before INR 20.61L fixed store cost (896 store-nights).", TEXT_SEC, False),
+            ("+48.71/order before 20.61L fixed store cost (896 store-nights).", TEXT_SEC, False),
             ("", MUTED, False),
             ("2. Free delivery is novelty only", CORAL, True),
-            ("Lift decayed +36.6% (Wk 9) → −0.03% (Wk 16), p=0.0022. Cost −INR 129/inc ord.", TEXT_SEC, False),
+            ("Lift decayed +36.6% (Wk 9) → −0.03% (Wk 16), p=0.0022. Cost −129/inc ord.", TEXT_SEC, False),
             ("", MUTED, False),
             ("3. Low-density cities drive 84% of loss", CORAL, True),
-            ("Hyd (−INR 52.1) & Gur (−INR 50.7) run ~23 ord/night vs 37.1 BE w/ INR 25 fee.", TEXT_SEC, False),
+            ("Hyd (−52.1) & Gur (−50.7) run ~23 ord/night vs 37.1 BE w/ 25 fee.", TEXT_SEC, False),
             ("", MUTED, False),
             ("4. Habit is real, zero day halo", EMERALD, True),
             ("85.7% repeat; day orders flat (3.44 vs 3.44, p=0.96).", TEXT_SEC, False),
             ("", MUTED, False),
             ("5. Turnaround impact", EMERALD, True),
-            ("Flips −INR 6.32L loss → +INR 0.88L profit / 8 wks (+INR 46.8L/yr).", TEXT_SEC, False),
+            ("Flips −6.32L loss → +0.88L profit / 8 wks (+46.8L/yr).", TEXT_SEC, False),
         ], "11.5pt", CARD, True),
 
         # Row 3: Dual-axis Weekly Trend
@@ -592,7 +592,7 @@ def build_report_json() -> dict:
         *slicer_bar(2),
 
         chart("clusteredBarChart", 24, 88, 608, 250, 6,
-              "Orders / Store-Night (INR 25 fee BE = 37.1)",
+              "Orders / Store-Night (25 fee BE = 37.1)",
               "dim_city", "city", [("_Measures", "Orders per Store-Night", "measure")]),
         chart("clusteredColumnChart", 648, 88, 608, 250, 7,
               "CM / Order by Hour Band (IST)",
@@ -624,8 +624,8 @@ def build_report_json() -> dict:
         table_vis(24, 474, 1232, 226, 9,
                   "Experiment Summary by City & Group",
                   [("dim_city", "city", "col"), ("dim_experiment", "experiment_group", "col"),
-                   ("_Measures", "Assigned Users", "measure"), ("_Measures", "Night Orders", "measure"),
-                   ("_Measures", "Night Orders per Assigned User", "measure"), ("_Measures", "Var CM per Assigned User", "measure")]),
+                  ("_Measures", "Assigned Users", "measure"), ("_Measures", "Night Orders", "measure"),
+                  ("_Measures", "Night Orders per Assigned User", "measure"), ("_Measures", "Var CM per Assigned User", "measure")]),
     ]
 
     # Page 4: Q1–Q12 Results & Bonus Forecast (+30 pts!)
@@ -636,10 +636,10 @@ def build_report_json() -> dict:
         # 3 rows x 4 cols of crisp answer cards
         kpi(24, 82, 296, 86, 2, "Q1 · Delivered Orders (16 Wks)", "Delivered Orders (All 16 Wks)", TEXT, "18D"),
         kpi(336, 82, 296, 86, 3, "Q3 · Night Order Share", "Night Share %", SKY, "18D"),
-        kpi(648, 82, 296, 86, 4, "Q4 · Night AOV (Day INR 575)", "Night AOV", SKY, "18D"),
+        kpi(648, 82, 296, 86, 4, "Q4 · Night AOV (Day 575)", "Night AOV", SKY, "18D"),
         kpi(960, 82, 296, 86, 5, "Q5 · Night On-Time (Day 66.6%)", "Night On-Time %", EMERALD, "18D"),
 
-        kpi(24, 182, 296, 86, 6, "Q6 · Night CM/Ord (Day INR 97.17)", "Night CM per Order", CORAL, "18D"),
+        kpi(24, 182, 296, 86, 6, "Q6 · Night CM/Ord (Day 97.17)", "Night CM per Order", CORAL, "18D"),
         kpi(336, 182, 296, 86, 7, "Q7 · Worst City (CM/Night Ord)", "Worst Night City", CORAL, "18D"),
         kpi(648, 182, 296, 86, 8, "Q8 · Night Repeat Rate (2+)", "Night Repeat Rate %", EMERALD, "18D"),
         kpi(960, 182, 296, 86, 9, "Q9 · Night Refund (Day 1.81%)", "Night Refund Rate %", CORAL, "18D"),
@@ -658,7 +658,7 @@ def build_report_json() -> dict:
         table_vis(648, 384, 608, 152, 15,
                   "Bonus: Do Night Users Order More in Day? (DiD p=0.089)",
                   [("daytime_habit", "segment", "col"), ("daytime_habit", "pre_day_orders_8wk", "col"),
-                   ("daytime_habit", "post_day_orders_8wk", "col"), ("daytime_habit", "post_night_orders_8wk", "col")]),
+                  ("daytime_habit", "post_day_orders_8wk", "col"), ("daytime_habit", "post_night_orders_8wk", "col")]),
         table_vis(648, 548, 608, 152, 16,
                   "M1 · Data Cleaning Funnel (340,249 → 316,981)",
                   [("dq_summary", "stage", "col"), ("dq_summary", "row_count", "col"), ("dq_summary", "delta_rows", "col")]),

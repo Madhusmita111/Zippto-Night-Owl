@@ -190,9 +190,9 @@ def main() -> None:
             {"metric": "Trial conversion (% users ≥1 night ord)", **welch((tr["night_orders"] >= 1).astype(float) * 100, (ct["night_orders"] >= 1).astype(float) * 100)},
             {"metric": "Frequency among buyers (orders / buyer)", **welch(freq_t, freq_c)},
             {"metric": "ITT night orders / assigned user", **welch(tr["night_orders"], ct["night_orders"])},
-            {"metric": "Night AOV (INR / order)", **welch(aov_t, aov_c)},
-            {"metric": "Variable CM / night order (INR)", **welch(cm_ord_t, cm_ord_c)},
-            {"metric": "Variable CM / assigned user (INR)", **welch(tr["var_cm"], ct["var_cm"])},
+            {"metric": "Night AOV (per order)", **welch(aov_t, aov_c)},
+            {"metric": "Variable CM / night order", **welch(cm_ord_t, cm_ord_c)},
+            {"metric": "Variable CM / assigned user", **welch(tr["var_cm"], ct["var_cm"])},
             {"metric": "Day orders / assigned user (spillover)", **welch(tr["day_orders"], ct["day_orders"])},
         ]
         m4_df = pd.DataFrame(m4_stats)
@@ -370,7 +370,7 @@ def main() -> None:
         fc_daily = pd.concat([hist_out, fc_out], ignore_index=True)
         fc_daily.to_csv(dd / "bonus_forecast_daily.csv", index=False)
 
-        # Weekly 4-week forecast rollup + financial implication (current 16 stores vs 12 hubs @ INR 25 fee)
+        # Weekly 4-week forecast rollup + financial implication (current 16 stores vs 12 hubs @ 25 fee)
         wk_fc = fc_out.groupby("week_num", as_index=False).agg(
             forecast_orders=("orders", "sum"),
             ci95_low=("ci95_low", "sum"),
@@ -383,7 +383,7 @@ def main() -> None:
         wk_fc["forecast_orders"] = wk_fc["forecast_orders"].round(0)
         wk_fc["week_label"] = [f"Wk {w}" for w in wk_fc["week_num"]]
         wk_fc["proj_cm_current_inr"] = (wk_fc["forecast_orders"] * 48.71 - 16 * 7 * 2300.0).round(0)
-        # Turnaround: restore INR 25 fee (lower volume by ~6.9% = half of 14.85% lift leaving waiver) + 12 hubs
+        # Turnaround: restore 25 fee (lower volume by ~6.9% = half of 14.85% lift leaving waiver) + 12 hubs
         wk_fc["proj_cm_turnaround_inr"] = (wk_fc["forecast_orders"] * 0.91 * 61.96 - 12 * 7 * 2300.0).round(0)
         wk_fc.to_csv(dd / "bonus_forecast_4wk.csv", index=False)
 

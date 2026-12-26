@@ -185,9 +185,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\fact_orders_economics.csv\"), [Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\fact_orders_economics.csv\"), [Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"order_id\", type text}, {\"customer_id\", type text}, {\"store_id\", type text}, {\"city\", type text}, {\"order_date_ist\", type date}, {\"order_hour_ist\", Int64.Type}, {\"is_night\", Int64.Type}, {\"period_label\", type text}, {\"since_launch\", Int64.Type}, {\"week_num\", Int64.Type}, {\"promo_code\", type text}, {\"promised_minutes\", Int64.Type}, {\"delivered_minutes\", type number}, {\"is_on_time\", Int64.Type}, {\"is_refunded\", Int64.Type}, {\"gmv\", type number}, {\"discount\", type number}, {\"delivery_fee\", type number}, {\"refund_gmv\", type number}, {\"net_gmv\", type number}, {\"net_revenue_inr\", type number}, {\"rider_cost_inr\", type number}, {\"packaging_cost_inr\", type number}, {\"cm_before_store_cost_inr\", type number}, {\"hour_band\", type text}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"order_id\", type text}, {\"customer_id\", type text}, {\"store_id\", type text}, {\"city\", type text}, {\"order_date_ist\", type date}, {\"order_hour_ist\", Int64.Type}, {\"is_night\", Int64.Type}, {\"period_label\", type text}, {\"since_launch\", Int64.Type}, {\"week_num\", Int64.Type}, {\"promo_code\", type text}, {\"promised_minutes\", Int64.Type}, {\"delivered_minutes\", type number}, {\"is_on_time\", Int64.Type}, {\"is_refunded\", Int64.Type}, {\"gmv\", type number}, {\"discount\", type number}, {\"delivery_fee\", type number}, {\"refund_gmv\", type number}, {\"net_gmv\", type number}, {\"net_revenue_inr\", type number}, {\"rider_cost_inr\", type number}, {\"packaging_cost_inr\", type number}, {\"cm_before_store_cost_inr\", type number}, {\"hour_band\", type text}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -254,9 +254,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\night_store_spine.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\night_store_spine.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"store_id\", type text}, {\"city\", type text}, {\"date_key\", type date}, {\"week_num\", Int64.Type}, {\"night_orders\", Int64.Type}, {\"is_zero_order_night\", Int64.Type}, {\"fixed_store_cost_inr\", type number}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"store_id\", type text}, {\"city\", type text}, {\"date_key\", type date}, {\"week_num\", Int64.Type}, {\"night_orders\", Int64.Type}, {\"is_zero_order_night\", Int64.Type}, {\"fixed_store_cost_inr\", type number}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -337,9 +337,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_date.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_date.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"date_key\", type date}, {\"year\", Int64.Type}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"day_name\", type text}, {\"is_weekend\", Int64.Type}, {\"week_num\", Int64.Type}, {\"week_label\", type text}, {\"since_launch\", Int64.Type}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"date_key\", type date}, {\"year\", Int64.Type}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"day_name\", type text}, {\"is_weekend\", Int64.Type}, {\"week_num\", Int64.Type}, {\"week_label\", type text}, {\"since_launch\", Int64.Type}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -367,9 +367,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_city.csv\"), [Delimiter=\",\", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_city.csv\"), [Delimiter=\",\", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"city\", type text}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"city\", type text}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -409,9 +409,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_stores.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_stores.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"store_id\", type text}, {\"city\", type text}, {\"night_enabled\", Int64.Type}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"store_id\", type text}, {\"city\", type text}, {\"night_enabled\", Int64.Type}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -457,9 +457,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_experiment.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_experiment.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"customer_id\", type text}, {\"city\", type text}, {\"experiment_group\", type text}, {\"assigned_at\", type date}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"customer_id\", type text}, {\"city\", type text}, {\"experiment_group\", type text}, {\"assigned_at\", type date}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -512,9 +512,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dq_summary.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dq_summary.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"step_order\", Int64.Type}, {\"stage\", type text}, {\"row_count\", Int64.Type}, {\"delta_rows\", Int64.Type}, {\"note\", type text}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"step_order\", Int64.Type}, {\"stage\", type text}, {\"row_count\", Int64.Type}, {\"delta_rows\", Int64.Type}, {\"note\", type text}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -624,9 +624,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\raw_audit_metrics.csv\"), [Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\raw_audit_metrics.csv\"), [Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"raw_rows\", Int64.Type}, {\"dup_order_id_rows_removed\", Int64.Type}, {\"dup_exact_full_row_removed\", Int64.Type}, {\"dup_variant_format_removed\", Int64.Type}, {\"dup_delivered_removed\", Int64.Type}, {\"dup_refunded_removed\", Int64.Type}, {\"dup_cancelled_removed\", Int64.Type}, {\"utc_raw_rows\", Int64.Type}, {\"ist_app_raw_rows\", Int64.Type}, {\"test_unique_rows_removed\", Int64.Type}, {\"pre_launch_night_stamped_refunds\", Int64.Type}, {\"zero_order_store_nights\", Int64.Type}, {\"fact_logical_md5\", type text}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"raw_rows\", Int64.Type}, {\"dup_order_id_rows_removed\", Int64.Type}, {\"dup_exact_full_row_removed\", Int64.Type}, {\"dup_variant_format_removed\", Int64.Type}, {\"dup_delivered_removed\", Int64.Type}, {\"dup_refunded_removed\", Int64.Type}, {\"dup_cancelled_removed\", Int64.Type}, {\"utc_raw_rows\", Int64.Type}, {\"ist_app_raw_rows\", Int64.Type}, {\"test_unique_rows_removed\", Int64.Type}, {\"pre_launch_night_stamped_refunds\", Int64.Type}, {\"zero_order_store_nights\", Int64.Type}, {\"fact_logical_md5\", type text}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -708,9 +708,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\experiment_weekly_novelty.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\experiment_weekly_novelty.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"week_num\", Int64.Type}, {\"week_label\", type text}, {\"treat_orders\", Int64.Type}, {\"ctrl_orders\", Int64.Type}, {\"treat_orders_per_user\", type number}, {\"ctrl_orders_per_user\", type number}, {\"lift_pct\", type number}, {\"ci95_low_lift_pct\", type number}, {\"ci95_high_lift_pct\", type number}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"week_num\", Int64.Type}, {\"week_label\", type text}, {\"treat_orders\", Int64.Type}, {\"ctrl_orders\", Int64.Type}, {\"treat_orders_per_user\", type number}, {\"ctrl_orders_per_user\", type number}, {\"lift_pct\", type number}, {\"ci95_low_lift_pct\", type number}, {\"ci95_high_lift_pct\", type number}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -778,9 +778,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\forecast_4wk.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\forecast_4wk.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"week_num\", Int64.Type}, {\"forecast_orders\", type number}, {\"ci95_low\", type number}, {\"ci95_high\", type number}, {\"week_label\", type text}, {\"proj_cm_current_inr\", type number}, {\"proj_cm_turnaround_inr\", type number}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"week_num\", Int64.Type}, {\"forecast_orders\", type number}, {\"ci95_low\", type number}, {\"ci95_high\", type number}, {\"week_label\", type text}, {\"proj_cm_current_inr\", type number}, {\"proj_cm_turnaround_inr\", type number}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -904,9 +904,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\hour_bands_summary.csv\"), [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\hour_bands_summary.csv\"), [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"hour_band\", type text}, {\"orders\", Int64.Type}, {\"gmv\", type number}, {\"net_gmv\", type number}, {\"aov\", type number}, {\"net_rev_ord\", type number}, {\"rider_ord\", type number}, {\"pkg_ord\", type number}, {\"var_cm_ord\", type number}, {\"total_var_cm\", type number}, {\"on_time_pct\", type number}, {\"refund_gmv_pct\", type number}, {\"fixed_store_cost\", type number}, {\"fixed_per_ord\", type number}, {\"cm_per_order\", type number}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"hour_band\", type text}, {\"orders\", Int64.Type}, {\"gmv\", type number}, {\"net_gmv\", type number}, {\"aov\", type number}, {\"net_rev_ord\", type number}, {\"rider_ord\", type number}, {\"pkg_ord\", type number}, {\"var_cm_ord\", type number}, {\"total_var_cm\", type number}, {\"on_time_pct\", type number}, {\"refund_gmv_pct\", type number}, {\"fixed_store_cost\", type number}, {\"fixed_per_ord\", type number}, {\"cm_per_order\", type number}})",
                 "in",
                 "    #\"Changed Type\""
               ]
@@ -974,9 +974,9 @@
               "type": "m",
               "expression": [
                 "let",
-                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\daytime_habit.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "   Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\daytime_habit.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
                 "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
-                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"segment\", type text}, {\"customers\", Int64.Type}, {\"pre_day_orders_8wk\", type number}, {\"post_day_orders_8wk\", type number}, {\"delta_day_orders\", type number}, {\"post_night_orders_8wk\", type number}, {\"post_total_orders_8wk\", type number}})",
+                "   #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"segment\", type text}, {\"customers\", Int64.Type}, {\"pre_day_orders_8wk\", type number}, {\"post_day_orders_8wk\", type number}, {\"delta_day_orders\", type number}, {\"post_night_orders_8wk\", type number}, {\"post_total_orders_8wk\", type number}})",
                 "in",
                 "    #\"Changed Type\""
               ]

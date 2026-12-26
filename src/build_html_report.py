@@ -74,11 +74,11 @@ def main() -> None:
         f"<tr><td><strong>{r['city']}</strong></td>"
         f"<td class='num'>{int(r['night_orders']):,}</td>"
         f"<td class='num'>{r['orders_per_store_night']:.2f}</td>"
-        f"<td class='num'>INR {r['net_rev_per_order_inr']:.2f}</td>"
-        f"<td class='num'>+INR {r['net_rev_per_order_inr']-65:.2f}</td>"
-        f"<td class='num'>INR {r['store_cost_per_order_inr']:.2f}</td>"
-        f"<td class='num neg'><strong>INR {r['cm_per_night_order_inr']:.2f}</strong></td>"
-        f"<td class='num neg'>INR {r['total_night_cm_inr']:,.0f}</td></tr>"
+        f"<td class='num'>{r['net_rev_per_order_inr']:.2f}</td>"
+        f"<td class='num'>+{r['net_rev_per_order_inr']-65:.2f}</td>"
+        f"<td class='num'>{r['store_cost_per_order_inr']:.2f}</td>"
+        f"<td class='num neg'><strong>{r['cm_per_night_order_inr']:.2f}</strong></td>"
+        f"<td class='num neg'>{r['total_night_cm_inr']:,.0f}</td></tr>"
         for r in q7
     )
 
@@ -125,16 +125,16 @@ def main() -> None:
   <!-- PAGE 1: STRICT 1-PAGE CFO MEMO (M6) -->
   <header>
     <div class="eyebrow">1-Page Executive CFO Memo · Zippto Night Owl</div>
-    <h1>Keep Night Owl — end free delivery &amp; consolidate 4 hubs to swing +INR 46.8L/yr</h1>
+    <h1>Keep Night Owl — end free delivery &amp; consolidate 4 hubs to swing +46.8L/yr</h1>
     <div class="meta"><strong>To:</strong> CFO, VP Growth, COO &nbsp;|&nbsp; <strong>From:</strong> Senior Data Analyst Associate &nbsp;|&nbsp; <strong>Date:</strong> 26 Dec 2026 &nbsp;|&nbsp; <strong>Data:</strong> 340,249 raw → 316,981 clean delivered orders</div>
   </header>
 
   <div class="decision">
-    <strong>Decision:</strong> Do <strong>not</strong> shut down midnight–4 AM delivery. Immediately (1) restore the <strong>INR 25 night delivery fee</strong> (Week 1, zero CapEx) and (2) consolidate <strong>Gurugram &amp; Hyderabad from 4 → 2 overnight hub stores each</strong> (16 → 12 hubs; keep all 4 Bengaluru &amp; 4 Mumbai stores). Even after a 10% attrition haircut on consolidated cities, Night Owl flips from <strong>−INR 6.32L loss → +INR 0.88L profit</strong> per 8 weeks (<strong>+INR 46.76L/yr</strong>).
+    <strong>Decision:</strong> Do <strong>not</strong> shut down midnight–4 AM delivery. Immediately (1) restore the <strong>25 night delivery fee</strong> (Week 1, zero CapEx) and (2) consolidate <strong>Gurugram &amp; Hyderabad from 4 → 2 overnight hub stores each</strong> (16 → 12 hubs; keep all 4 Bengaluru &amp; 4 Mumbai stores). Even after a 10% attrition haircut on consolidated cities, Night Owl flips from <strong>−6.32L loss → +0.88L profit</strong> per 8 weeks (<strong>+46.76L/yr</strong>).
   </div>
 
   <div class="kpis">
-    <div class="kpi"><div class="lbl">Night CM / Order</div><div class="val neg">−INR 21.52</div><div class="sub">+INR 48.71 var. before store cost</div></div>
+    <div class="kpi"><div class="lbl">Night CM / Order</div><div class="val neg">−21.52</div><div class="sub">+48.71 var. before store cost</div></div>
     <div class="kpi"><div class="lbl">Free Delivery Wk 16 Lift</div><div class="val neg">−0.03%</div><div class="sub">down from +36.57% Wk 9 (p=0.002)</div></div>
     <div class="kpi"><div class="lbl">Night Repeat Rate</div><div class="val pos">85.72%</div><div class="sub">7,687 / 8,968 buyers (3.27 avg)</div></div>
     <div class="kpi"><div class="lbl">4-Wk Forecast (MAPE)</div><div class="val sky">13,433</div><div class="sub">Wk 17–20 · 4.61% backtest MAPE</div></div>
@@ -142,15 +142,15 @@ def main() -> None:
 
   <h3>3 Pieces of Evidence</h3>
   <ol>
-    <li><strong>Variable margin is positive — low store-night density causes 84% of losses:</strong> Over 8 weeks, Night delivered 29,343 orders (16.89% share) earning <strong>+INR 48.71/order</strong> before INR 20.61L fixed night store costs (896 store-nights × INR 2,300). Hyderabad (−INR 52.14/ord, 22.6 ord/night) and Gurugram (−INR 50.65/ord, 23.4 ord/night) burn −INR 5.29L combined. Bengaluru's <code>SBEN01</code> is already profitable (+INR 0.25/ord).</li>
-    <li><strong>Free delivery was a decaying novelty effect that lost −INR 129.20 per incremental order:</strong> Average 8-week lift was +14.85% (<em>p</em>=1.66e-10), driven purely by repeat frequency — zero impact on trial conversion (21.53% vs 21.18%, <em>p</em>=0.377) or AOV (INR 475.54 vs INR 474.54, <em>p</em>=0.707). Crucially, weekly lift decayed monotonically from <strong>+36.57% (Wk 9) → −0.03% (Wk 16)</strong> (slope −4.26 pp/wk, <strong><em>p</em>=0.0022</strong>). Restoring INR 25 drops breakeven density from 47.2 → <strong>37.1 orders/store-night</strong>.</li>
+    <li><strong>Variable margin is positive — low store-night density causes 84% of losses:</strong> Over 8 weeks, Night delivered 29,343 orders (16.89% share) earning <strong>+48.71/order</strong> before 20.61L fixed night store costs (896 store-nights × 2,300). Hyderabad (−52.14/ord, 22.6 ord/night) and Gurugram (−50.65/ord, 23.4 ord/night) burn −5.29L combined. Bengaluru's <code>SBEN01</code> is already profitable (+0.25/ord).</li>
+    <li><strong>Free delivery was a decaying novelty effect that lost −129.20 per incremental order:</strong> Average 8-week lift was +14.85% (<em>p</em>=1.66e-10), driven purely by repeat frequency — zero impact on trial conversion (21.53% vs 21.18%, <em>p</em>=0.377) or AOV (475.54 vs 474.54, <em>p</em>=0.707). Crucially, weekly lift decayed monotonically from <strong>+36.57% (Wk 9) → −0.03% (Wk 16)</strong> (slope −4.26 pp/wk, <strong><em>p</em>=0.0022</strong>). Restoring 25 drops breakeven density from 47.2 → <strong>37.1 orders/store-night</strong>.</li>
     <li><strong>Habit is real &amp; purely incremental:</strong> 85.72% repeat rate; night buyers place virtually identical day orders as non-night buyers (3.439 vs 3.437, <em>p</em>=0.960; DiD −0.053, <em>p</em>=0.089; RCT day spillover <em>p</em>=0.275).</li>
   </ol>
 
   <h3>Risks &amp; Honest Limits</h3>
   <ul>
     <li><strong>Hub radius risk (Gur/Hyd):</strong> Moving 4→2 hubs may lengthen rider routes; pilot with a 20-min SLA promise and 10% attrition guardrail.</li>
-    <li><strong>Refund &amp; SLA traps:</strong> Night refund rate is <strong>1.5× Day</strong> (2.72% vs 1.81%; deducting foregone 22% goods margin shifts CM to −INR 24.36/ord). Night on-time (80.31% vs 66.58% Day) benefits from a 15-min vs 10-min SLA promise.</li>
+    <li><strong>Refund &amp; SLA traps:</strong> Night refund rate is <strong>1.5× Day</strong> (2.72% vs 1.81%; deducting foregone 22% goods margin shifts CM to −24.36/ord). Night on-time (80.31% vs 66.58% Day) benefits from a 15-min vs 10-min SLA promise.</li>
     <li><strong>Could the experiment be wrong?</strong> SRM (<em>p</em>=0.339) &amp; city balance (<em>p</em>=0.493) pass, but rider-pool interference (SUTVA) or shared household accounts could slightly bias the estimate, and 8 weeks cannot observe long-term LTV.</li>
   </ul>
 
@@ -158,9 +158,9 @@ def main() -> None:
   <table>
     <thead><tr><th>Scenario</th><th class="num">Hubs</th><th class="num">Bengaluru</th><th class="num">Mumbai</th><th class="num">Gurugram</th><th class="num">Hyderabad</th><th class="num">8-Wk Total</th><th class="num">Annualized Δ</th></tr></thead>
     <tbody>
-      <tr><td>Actual Baseline (50% free deliv.)</td><td class="num">16</td><td class="num neg">−INR 17,816</td><td class="num neg">−INR 84,422</td><td class="num neg">−INR 265,380</td><td class="num neg">−INR 263,896</td><td class="num neg"><strong>−INR 631,513</strong></td><td class="num">—</td></tr>
-      <tr><td>A: Restore INR 25 Fee</td><td class="num">16</td><td class="num pos">+INR 75,460</td><td class="num neg">−INR 6,108</td><td class="num neg">−INR 226,478</td><td class="num neg">−INR 210,844</td><td class="num neg"><strong>−INR 367,970</strong></td><td class="num pos">+INR 17.13L/yr</td></tr>
-      <tr style="background:#F0FDF4;font-weight:700;"><td>B: + 4→2 Hubs Gur/Hyd (10% loss)</td><td class="num">12</td><td class="num pos">+INR 75,460</td><td class="num neg">−INR 6,108</td><td class="num pos">+INR 2,250</td><td class="num pos">+INR 16,320</td><td class="num pos">+INR 87,922</td><td class="num pos">+INR 46.76L/yr</td></tr>
+      <tr><td>Actual Baseline (50% free deliv.)</td><td class="num">16</td><td class="num neg">−17,816</td><td class="num neg">−84,422</td><td class="num neg">−265,380</td><td class="num neg">−263,896</td><td class="num neg"><strong>−631,513</strong></td><td class="num">—</td></tr>
+      <tr><td>A: Restore 25 Fee</td><td class="num">16</td><td class="num pos">+75,460</td><td class="num neg">−6,108</td><td class="num neg">−226,478</td><td class="num neg">−210,844</td><td class="num neg"><strong>−367,970</strong></td><td class="num pos">+17.13L/yr</td></tr>
+      <tr style="background:#F0FDF4;font-weight:700;"><td>B: + 4→2 Hubs Gur/Hyd (10% loss)</td><td class="num">12</td><td class="num pos">+75,460</td><td class="num neg">−6,108</td><td class="num pos">+2,250</td><td class="num pos">+16,320</td><td class="num pos">+87,922</td><td class="num pos">+46.76L/yr</td></tr>
     </tbody>
   </table>
 
@@ -182,7 +182,7 @@ def main() -> None:
 
   <table><thead><tr><th>City</th><th class="num">Night Orders</th><th class="num">Ord/Night</th><th class="num">Net Rev</th><th class="num">Var CM</th><th class="num">Fixed/Ord</th><th class="num">CM/Ord</th><th class="num">Total CM</th></tr></thead>
   <tbody>{city_rows}</tbody></table>
-  <figure><img src="{img_b64('02_city_night_pnl_breakeven.png')}"><figcaption>Figure 2: Store-night order density vs breakeven threshold (37.1 w/ INR 25 fee; 47.2 current mix).</figcaption></figure>
+  <figure><img src="{img_b64('02_city_night_pnl_breakeven.png')}"><figcaption>Figure 2: Store-night order density vs breakeven threshold (37.1 w/ 25 fee; 47.2 current mix).</figcaption></figure>
 
   <!-- PAGE 3: M4 EXPERIMENT & NOVELTY DECAY -->
   <div class="pb"></div>
