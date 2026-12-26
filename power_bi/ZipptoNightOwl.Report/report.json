@@ -1,0 +1,554 @@
+{
+  "config": "{\"version\": \"5.53\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.55\", \"type\": 2}, \"customTheme\": {\"name\": \"ZipptoMidnightSlate.json\", \"version\": \"5.55\", \"type\": 1}}, \"activeSectionIndex\": 0, \"defaultDrillFilterOtherVisuals\": true, \"linguisticSchemaSyncVersion\": 2, \"settings\": {\"useNewFilterPaneExperience\": true, \"allowChangeFilterTypes\": true, \"useStylableVisualContainerHeader\": true, \"exportDataMode\": 1}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "ZipptoMidnightSlate.json",
+            "path": "ZipptoMidnightSlate.json",
+            "type": 201
+          }
+        ],
+        "name": "RegisteredResources",
+        "type": 1
+      }
+    }
+  ],
+  "sections": [
+    {
+      "id": 0,
+      "name": "ReportSectionOverview",
+      "displayName": "Overview",
+      "filters": "[]",
+      "ordinal": 0,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1,
+          "width": 512,
+          "height": 56,
+          "tabOrder": 1,
+          "config": "{\"name\": \"a0a55688192149e49783\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1, \"width\": 512, \"height\": 56, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Zippto Night Owl\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"17pt\", \"color\": \"#F1F5F9\"}}]}, {\"textRuns\": [{\"value\": \"Midnight\\u20134 AM profitability \\u00b7 28 Sep \\u2013 22 Nov 2026\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F141C'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 560,
+          "y": 16,
+          "z": 2,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 2,
+          "config": "{\"name\": \"977265688ff7486ba3bb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 560, \"y\": 16, \"z\": 2, \"width\": 162, \"height\": 56, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_city.city\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_city\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'City'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 738,
+          "y": 16,
+          "z": 3,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 3,
+          "config": "{\"name\": \"4573393c5cd7474f944e\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 738, \"y\": 16, \"z\": 3, \"width\": 162, \"height\": 56, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders_economics.hour_band\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"fact_orders_economics\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"hour_band\"}, \"Name\": \"fact_orders_economics.hour_band\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hour Band'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 916,
+          "y": 16,
+          "z": 4,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 4,
+          "config": "{\"name\": \"f46c64c84efb46c697d1\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 916, \"y\": 16, \"z\": 4, \"width\": 162, \"height\": 56, \"tabOrder\": 4}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.week_label\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"week_label\"}, \"Name\": \"dim_date.week_label\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Week'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1094,
+          "y": 16,
+          "z": 5,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 5,
+          "config": "{\"name\": \"a76c3768dcde4a6c89a2\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1094, \"y\": 16, \"z\": 5, \"width\": 162, \"height\": 56, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_experiment.experiment_group\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_experiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"experiment_group\"}, \"Name\": \"dim_experiment.experiment_group\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Experiment'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 88,
+          "z": 6,
+          "width": 192,
+          "height": 92,
+          "tabOrder": 6,
+          "config": "{\"name\": \"0a0e055f0342486b8745\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 88, \"z\": 6, \"width\": 192, \"height\": 92, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Orders Since Launch\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Orders Since Launch\"}, \"Name\": \"_Measures.Orders Since Launch\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F1F5F9'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Orders'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 232,
+          "y": 88,
+          "z": 7,
+          "width": 192,
+          "height": 92,
+          "tabOrder": 7,
+          "config": "{\"name\": \"3e88acd18ef4487c8641\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 232, \"y\": 88, \"z\": 7, \"width\": 192, \"height\": 92, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Net GMV Since Launch\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net GMV Since Launch\"}, \"Name\": \"_Measures.Net GMV Since Launch\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F1F5F9'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"16D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Net GMV'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 88,
+          "z": 8,
+          "width": 192,
+          "height": 92,
+          "tabOrder": 8,
+          "config": "{\"name\": \"35f29b97b00744bf9cd6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 88, \"z\": 8, \"width\": 192, \"height\": 92, \"tabOrder\": 8}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night AOV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night AOV\"}, \"Name\": \"_Measures.Night AOV\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#38BDF8'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'AOV (Night)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 88,
+          "z": 9,
+          "width": 192,
+          "height": 92,
+          "tabOrder": 9,
+          "config": "{\"name\": \"5793bb5f7b544980aa7d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 88, \"z\": 9, \"width\": 192, \"height\": 92, \"tabOrder\": 9}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night CM per Order\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night CM per Order\"}, \"Name\": \"_Measures.Night CM per Order\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FB7185'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Night CM / Order'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 88,
+          "z": 10,
+          "width": 192,
+          "height": 92,
+          "tabOrder": 10,
+          "config": "{\"name\": \"28d0eabcfed1459a90de\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 88, \"z\": 10, \"width\": 192, \"height\": 92, \"tabOrder\": 10}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night Repeat Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night Repeat Rate %\"}, \"Name\": \"_Measures.Night Repeat Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#34D399'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Night Repeat %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1064,
+          "y": 88,
+          "z": 11,
+          "width": 192,
+          "height": 92,
+          "tabOrder": 11,
+          "config": "{\"name\": \"7b9c7ca7b464459ea16a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1064, \"y\": 88, \"z\": 11, \"width\": 192, \"height\": 92, \"tabOrder\": 11}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night On-Time %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night On-Time %\"}, \"Name\": \"_Measures.Night On-Time %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#38BDF8'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Night On-Time %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 196,
+          "z": 12,
+          "width": 400,
+          "height": 240,
+          "tabOrder": 12,
+          "config": "{\"name\": \"787068ba5e814a3dae18\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 196, \"z\": 12, \"width\": 400, \"height\": 240, \"tabOrder\": 12}}], \"singleVisual\": {\"visualType\": \"donutChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_city.city\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Net GMV Since Launch\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_city\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Net GMV Since Launch\"}, \"Name\": \"_Measures.Net GMV Since Launch\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Net GMV by City'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 196,
+          "z": 13,
+          "width": 400,
+          "height": 240,
+          "tabOrder": 13,
+          "config": "{\"name\": \"b506722383ea4676a748\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 440, \"y\": 196, \"z\": 13, \"width\": 400, \"height\": 240, \"tabOrder\": 13}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_city.city\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Night CM per Order\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_city\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Night CM per Order\"}, \"Name\": \"_Measures.Night CM per Order\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Night CM / Order by City'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 856,
+          "y": 196,
+          "z": 14,
+          "width": 400,
+          "height": 504,
+          "tabOrder": 14,
+          "config": "{\"name\": \"b90f654ae0254eb3a1f9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 856, \"y\": 196, \"z\": 14, \"width\": 400, \"height\": 504, \"tabOrder\": 14}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"CFO Decision & Evidence\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"11.5pt\", \"color\": \"#F1F5F9\"}}]}, {\"textRuns\": [{\"value\": \"\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}, {\"textRuns\": [{\"value\": \"DECISION: Keep Night Owl, fix 2 levers\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"9.5pt\", \"color\": \"#34D399\"}}]}, {\"textRuns\": [{\"value\": \"End \\u20b90 free delivery & consolidate Gur/Hyd 4 \\u2192 2 hubs each.\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#CBD5E1\"}}]}, {\"textRuns\": [{\"value\": \"\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}, {\"textRuns\": [{\"value\": \"1. Variable margin is positive\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"9.5pt\", \"color\": \"#38BDF8\"}}]}, {\"textRuns\": [{\"value\": \"+\\u20b948.71/order before \\u20b920.61L fixed store cost (896 store-nights).\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#CBD5E1\"}}]}, {\"textRuns\": [{\"value\": \"\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}, {\"textRuns\": [{\"value\": \"2. Free delivery is novelty only\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"9.5pt\", \"color\": \"#FB7185\"}}]}, {\"textRuns\": [{\"value\": \"Lift decayed +36.6% (Wk 9) \\u2192 \\u22120.03% (Wk 16), p=0.0022. Cost \\u20b9\\u2212129/inc ord.\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#CBD5E1\"}}]}, {\"textRuns\": [{\"value\": \"\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}, {\"textRuns\": [{\"value\": \"3. Low-density cities drive 84% of loss\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"9.5pt\", \"color\": \"#FB7185\"}}]}, {\"textRuns\": [{\"value\": \"Hyd (\\u2212\\u20b952.1) & Gur (\\u2212\\u20b950.7) run ~23 ord/night vs 37.1 BE w/ \\u20b925 fee.\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#CBD5E1\"}}]}, {\"textRuns\": [{\"value\": \"\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}, {\"textRuns\": [{\"value\": \"4. Habit is real, zero day halo\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"9.5pt\", \"color\": \"#34D399\"}}]}, {\"textRuns\": [{\"value\": \"85.7% repeat; day orders flat (3.44 vs 3.44, p=0.96).\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#CBD5E1\"}}]}, {\"textRuns\": [{\"value\": \"\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}, {\"textRuns\": [{\"value\": \"5. Turnaround impact\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"9.5pt\", \"color\": \"#34D399\"}}]}, {\"textRuns\": [{\"value\": \"Flips \\u20b9\\u22126.32L loss \\u2192 +\\u20b90.88L profit / 8 wks (+\\u20b946.8L/yr).\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#CBD5E1\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 452,
+          "z": 15,
+          "width": 816,
+          "height": 248,
+          "tabOrder": 15,
+          "config": "{\"name\": \"f03e233ea9284b119934\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 452, \"z\": 15, \"width\": 816, \"height\": 248, \"tabOrder\": 15}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.week_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Night Orders\"}], \"Y2\": [{\"queryRef\": \"_Measures.Night CM per Order\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_label\"}, \"Name\": \"dim_date.week_label\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Night Orders\"}, \"Name\": \"_Measures.Night Orders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Night CM per Order\"}, \"Name\": \"_Measures.Night CM per Order\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Weekly Night Orders & CM / Order'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": 1,
+      "name": "ReportSectionCities",
+      "displayName": "Cities & Stores",
+      "filters": "[]",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1,
+          "width": 512,
+          "height": 56,
+          "tabOrder": 1,
+          "config": "{\"name\": \"16cb2a1036854143b62a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1, \"width\": 512, \"height\": 56, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Cities, Hour Bands & Stores\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"17pt\", \"color\": \"#F1F5F9\"}}]}, {\"textRuns\": [{\"value\": \"Density vs breakeven, margin build-up & 16-store matrix\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F141C'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 560,
+          "y": 16,
+          "z": 2,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 2,
+          "config": "{\"name\": \"0086a443c9394c6cb737\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 560, \"y\": 16, \"z\": 2, \"width\": 162, \"height\": 56, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_city.city\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_city\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'City'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 738,
+          "y": 16,
+          "z": 3,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 3,
+          "config": "{\"name\": \"4e15987f12ed441f9e4d\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 738, \"y\": 16, \"z\": 3, \"width\": 162, \"height\": 56, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_orders_economics.hour_band\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"fact_orders_economics\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"hour_band\"}, \"Name\": \"fact_orders_economics.hour_band\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Hour Band'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 916,
+          "y": 16,
+          "z": 4,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 4,
+          "config": "{\"name\": \"110eac50afef43ea96d5\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 916, \"y\": 16, \"z\": 4, \"width\": 162, \"height\": 56, \"tabOrder\": 4}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_date.week_label\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"week_label\"}, \"Name\": \"dim_date.week_label\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Week'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1094,
+          "y": 16,
+          "z": 5,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 5,
+          "config": "{\"name\": \"cea7e9ff77f84d72ac46\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1094, \"y\": 16, \"z\": 5, \"width\": 162, \"height\": 56, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_experiment.experiment_group\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_experiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"experiment_group\"}, \"Name\": \"dim_experiment.experiment_group\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Experiment'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 88,
+          "z": 6,
+          "width": 608,
+          "height": 250,
+          "tabOrder": 6,
+          "config": "{\"name\": \"4b49abec358147b3bf81\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 88, \"z\": 6, \"width\": 608, \"height\": 250, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_city.city\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Orders per Store-Night\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_city\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Orders per Store-Night\"}, \"Name\": \"_Measures.Orders per Store-Night\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Orders / Store-Night (\\u20b925 fee BE = 37.1)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 88,
+          "z": 7,
+          "width": 608,
+          "height": 250,
+          "tabOrder": 7,
+          "config": "{\"name\": \"73725f6e922247d98f42\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 88, \"z\": 7, \"width\": 608, \"height\": 250, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"hour_bands_summary.hour_band\", \"active\": true}], \"Y\": [{\"queryRef\": \"Avg(hour_bands_summary.cm_per_order)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"hour_bands_summary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"hour_band\"}, \"Name\": \"hour_bands_summary.hour_band\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"cm_per_order\"}}, \"Function\": 1}, \"Name\": \"Avg(hour_bands_summary.cm_per_order)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'CM / Order by Hour Band (IST)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 354,
+          "z": 8,
+          "width": 1232,
+          "height": 346,
+          "tabOrder": 8,
+          "config": "{\"name\": \"b25d9aa25ea64007847f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 354, \"z\": 8, \"width\": 1232, \"height\": 346, \"tabOrder\": 8}}], \"singleVisual\": {\"visualType\": \"pivotTable\", \"projections\": {\"Rows\": [{\"queryRef\": \"night_store_spine.city\", \"active\": true}, {\"queryRef\": \"night_store_spine.store_id\", \"active\": true}], \"Columns\": [{\"queryRef\": \"dim_date.week_label\", \"active\": true}], \"Values\": [{\"queryRef\": \"Sum(night_store_spine.night_orders)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m0\", \"Entity\": \"night_store_spine\", \"Type\": 0}, {\"Name\": \"m1\", \"Entity\": \"dim_date\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"city\"}, \"Name\": \"night_store_spine.city\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"store_id\"}, \"Name\": \"night_store_spine.store_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m1\"}}, \"Property\": \"week_label\"}, \"Name\": \"dim_date.week_label\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m0\"}}, \"Property\": \"night_orders\"}}, \"Function\": 0}, \"Name\": \"Sum(night_store_spine.night_orders)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Store-Night Orders Matrix (16 Night-Enabled Stores \\u00d7 Weeks 9\\u201316)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": 2,
+      "name": "ReportSectionExperiment",
+      "displayName": "Experiment",
+      "filters": "[]",
+      "ordinal": 2,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1,
+          "width": 860,
+          "height": 56,
+          "tabOrder": 1,
+          "config": "{\"name\": \"fa9b842059da40d2a758\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1, \"width\": 860, \"height\": 56, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Free-Delivery Experiment & Novelty Check\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"17pt\", \"color\": \"#F1F5F9\"}}]}, {\"textRuns\": [{\"value\": \"n = 42,000 \\u00b7 SRM p=0.339 \\u00b7 AOV p=0.707 (n.s.) \\u00b7 Conv. p=0.377 (n.s.) \\u00b7 Novelty decay p=0.0022\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F141C'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1094,
+          "y": 16,
+          "z": 2,
+          "width": 162,
+          "height": 56,
+          "tabOrder": 2,
+          "config": "{\"name\": \"206ac740df2b4b3c82ef\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 1094, \"y\": 16, \"z\": 2, \"width\": 162, \"height\": 56, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_city.city\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"s\", \"Entity\": \"dim_city\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"s\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}], \"header\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'City'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 88,
+          "z": 3,
+          "width": 296,
+          "height": 94,
+          "tabOrder": 3,
+          "config": "{\"name\": \"903cee25298f40aa9dce\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 88, \"z\": 3, \"width\": 296, \"height\": 94, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Free Delivery Night Orders/User\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Free Delivery Night Orders/User\"}, \"Name\": \"_Measures.Free Delivery Night Orders/User\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#38BDF8'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"20D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Free Delivery (Ord/User)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 88,
+          "z": 4,
+          "width": 296,
+          "height": 94,
+          "tabOrder": 4,
+          "config": "{\"name\": \"cd9ea73b1ba247cda06f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 88, \"z\": 4, \"width\": 296, \"height\": 94, \"tabOrder\": 4}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Control Night Orders/User\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Control Night Orders/User\"}, \"Name\": \"_Measures.Control Night Orders/User\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#64748B'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"20D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Control (Ord/User)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 88,
+          "z": 5,
+          "width": 296,
+          "height": 94,
+          "tabOrder": 5,
+          "config": "{\"name\": \"a7b841ec44054719a1af\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 88, \"z\": 5, \"width\": 296, \"height\": 94, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Experiment Lift %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Experiment Lift %\"}, \"Name\": \"_Measures.Experiment Lift %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#34D399'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"20D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'8-Wk Avg Lift %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 88,
+          "z": 6,
+          "width": 296,
+          "height": 94,
+          "tabOrder": 6,
+          "config": "{\"name\": \"d42dbf2d7bf6438298cc\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 88, \"z\": 6, \"width\": 296, \"height\": 94, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Var CM per Assigned User\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Var CM per Assigned User\"}, \"Name\": \"_Measures.Var CM per Assigned User\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FB7185'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"20D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Var. CM / Assigned User'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 198,
+          "z": 7,
+          "width": 608,
+          "height": 260,
+          "tabOrder": 7,
+          "config": "{\"name\": \"e7d546b68a9c4e4fba8a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 198, \"z\": 7, \"width\": 608, \"height\": 260, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"experiment_weekly_novelty.week_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"Avg(experiment_weekly_novelty.lift_pct)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"experiment_weekly_novelty\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_label\"}, \"Name\": \"experiment_weekly_novelty.week_label\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"lift_pct\"}}, \"Function\": 1}, \"Name\": \"Avg(experiment_weekly_novelty.lift_pct)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Novelty Decay: Weekly Lift % (Wk 9 +36.6% \\u2192 Wk 16 \\u22120.03%)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 198,
+          "z": 8,
+          "width": 608,
+          "height": 260,
+          "tabOrder": 8,
+          "config": "{\"name\": \"f93c47053156408c9f21\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 198, \"z\": 8, \"width\": 608, \"height\": 260, \"tabOrder\": 8}}], \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_city.city\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Var CM per Assigned User\"}], \"Series\": [{\"queryRef\": \"dim_experiment.experiment_group\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_city\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"_Measures\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"dim_experiment\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"Var CM per Assigned User\"}, \"Name\": \"_Measures.Var CM per Assigned User\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"experiment_group\"}, \"Name\": \"dim_experiment.experiment_group\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Var. CM / User by City & Group'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 474,
+          "z": 9,
+          "width": 1232,
+          "height": 226,
+          "tabOrder": 9,
+          "config": "{\"name\": \"15017178dde94d0fbd23\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 474, \"z\": 9, \"width\": 1232, \"height\": 226, \"tabOrder\": 9}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_city.city\"}, {\"queryRef\": \"dim_experiment.experiment_group\"}, {\"queryRef\": \"_Measures.Assigned Users\"}, {\"queryRef\": \"_Measures.Night Orders\"}, {\"queryRef\": \"_Measures.Night Orders per Assigned User\"}, {\"queryRef\": \"_Measures.Var CM per Assigned User\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_city\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_experiment\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"city\"}, \"Name\": \"dim_city.city\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"experiment_group\"}, \"Name\": \"dim_experiment.experiment_group\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Assigned Users\"}, \"Name\": \"_Measures.Assigned Users\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Night Orders\"}, \"Name\": \"_Measures.Night Orders\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Night Orders per Assigned User\"}, \"Name\": \"_Measures.Night Orders per Assigned User\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"Var CM per Assigned User\"}, \"Name\": \"_Measures.Var CM per Assigned User\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Experiment Summary by City & Group'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": 3,
+      "name": "ReportSectionAnswers",
+      "displayName": "Q1–Q12 & Forecast",
+      "filters": "[]",
+      "ordinal": 3,
+      "visualContainers": [
+        {
+          "x": 24,
+          "y": 16,
+          "z": 1,
+          "width": 1232,
+          "height": 52,
+          "tabOrder": 1,
+          "config": "{\"name\": \"c20a4ae5dc8b46778194\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 16, \"z\": 1, \"width\": 1232, \"height\": 52, \"tabOrder\": 1}}], \"singleVisual\": {\"visualType\": \"textbox\", \"drillFilterOtherVisuals\": true, \"objects\": {\"general\": [{\"properties\": {\"paragraphs\": [{\"textRuns\": [{\"value\": \"Q1\\u2013Q12 Results & 4-Week Forecast\", \"textStyle\": {\"fontFamily\": \"Segoe UI Semibold\", \"fontSize\": \"17pt\", \"color\": \"#F1F5F9\"}}]}, {\"textRuns\": [{\"value\": \"Direct answers on cleaned data \\u00b7 SQL queries live in sql/12_questions.sql & PDF report\", \"textStyle\": {\"fontFamily\": \"Segoe UI\", \"fontSize\": \"9.5pt\", \"color\": \"#94A3B8\"}}]}]}}]}, \"vcObjects\": {\"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#0F141C'\"}}}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 82,
+          "z": 2,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 2,
+          "config": "{\"name\": \"7a96a9cf185b492b90c0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 82, \"z\": 2, \"width\": 296, \"height\": 86, \"tabOrder\": 2}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Delivered Orders (All 16 Wks)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Delivered Orders (All 16 Wks)\"}, \"Name\": \"_Measures.Delivered Orders (All 16 Wks)\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F1F5F9'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q1 \\u00b7 Delivered Orders (16 Wks)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 82,
+          "z": 3,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 3,
+          "config": "{\"name\": \"654efee2abf44491bd1f\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 82, \"z\": 3, \"width\": 296, \"height\": 86, \"tabOrder\": 3}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night Share %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night Share %\"}, \"Name\": \"_Measures.Night Share %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#38BDF8'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q3 \\u00b7 Night Order Share'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 82,
+          "z": 4,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 4,
+          "config": "{\"name\": \"e80e87d70d1c412dbf87\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 82, \"z\": 4, \"width\": 296, \"height\": 86, \"tabOrder\": 4}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night AOV\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night AOV\"}, \"Name\": \"_Measures.Night AOV\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#38BDF8'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q4 \\u00b7 Night AOV (Day \\u20b9575)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 82,
+          "z": 5,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 5,
+          "config": "{\"name\": \"be2e87d65f7548db98d9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 82, \"z\": 5, \"width\": 296, \"height\": 86, \"tabOrder\": 5}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night On-Time %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night On-Time %\"}, \"Name\": \"_Measures.Night On-Time %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#34D399'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q5 \\u00b7 Night On-Time (Day 66.6%)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 182,
+          "z": 6,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 6,
+          "config": "{\"name\": \"c94bba0d009941e8b92a\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 182, \"z\": 6, \"width\": 296, \"height\": 86, \"tabOrder\": 6}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night CM per Order\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night CM per Order\"}, \"Name\": \"_Measures.Night CM per Order\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FB7185'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q6 \\u00b7 Night CM/Ord (Day \\u20b997.17)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 182,
+          "z": 7,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 7,
+          "config": "{\"name\": \"0176e0957e294f04a6a0\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 182, \"z\": 7, \"width\": 296, \"height\": 86, \"tabOrder\": 7}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Worst Night City\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Worst Night City\"}, \"Name\": \"_Measures.Worst Night City\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FB7185'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q7 \\u00b7 Worst City (CM/Night Ord)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 182,
+          "z": 8,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 8,
+          "config": "{\"name\": \"ca5d1d2642c646388903\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 182, \"z\": 8, \"width\": 296, \"height\": 86, \"tabOrder\": 8}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night Repeat Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night Repeat Rate %\"}, \"Name\": \"_Measures.Night Repeat Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#34D399'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q8 \\u00b7 Night Repeat Rate (2+)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 182,
+          "z": 9,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 9,
+          "config": "{\"name\": \"1519b82bbbbc4a4e9999\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 182, \"z\": 9, \"width\": 296, \"height\": 86, \"tabOrder\": 9}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Night Refund Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Night Refund Rate %\"}, \"Name\": \"_Measures.Night Refund Rate %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#FB7185'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q9 \\u00b7 Night Refund (Day 1.81%)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 282,
+          "z": 10,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 10,
+          "config": "{\"name\": \"46a30068ecd3429489e6\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 282, \"z\": 10, \"width\": 296, \"height\": 86, \"tabOrder\": 10}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Duplicate Rows Removed\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Duplicate Rows Removed\"}, \"Name\": \"_Measures.Duplicate Rows Removed\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F1F5F9'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q10 \\u00b7 Duplicate Rows Removed'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 336,
+          "y": 282,
+          "z": 11,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 11,
+          "config": "{\"name\": \"c4dc33d7ef02461f9bff\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 336, \"y\": 282, \"z\": 11, \"width\": 296, \"height\": 86, \"tabOrder\": 11}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.UTC Raw Rows\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"UTC Raw Rows\"}, \"Name\": \"_Measures.UTC Raw Rows\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#F1F5F9'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q11 \\u00b7 Raw Rows in UTC'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 282,
+          "z": 12,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 12,
+          "config": "{\"name\": \"42970c3b27ff40c2a7eb\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 282, \"z\": 12, \"width\": 296, \"height\": 86, \"tabOrder\": 12}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Experiment Lift %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Experiment Lift %\"}, \"Name\": \"_Measures.Experiment Lift %\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#34D399'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"18D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q12 \\u00b7 Experiment Lift %'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 960,
+          "y": 282,
+          "z": 13,
+          "width": 296,
+          "height": 86,
+          "tabOrder": 13,
+          "config": "{\"name\": \"040ae1d96535420fb987\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 960, \"y\": 282, \"z\": 13, \"width\": 296, \"height\": 86, \"tabOrder\": 13}}], \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Net GMV Since Launch\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Net GMV Since Launch\"}, \"Name\": \"_Measures.Net GMV Since Launch\"}]}, \"drillFilterOtherVisuals\": true, \"objects\": {\"labels\": [{\"properties\": {\"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#38BDF8'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"16D\"}}}}}], \"categoryLabels\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"false\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Q2 \\u00b7 Net GMV Since Launch'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 24,
+          "y": 384,
+          "z": 14,
+          "width": 608,
+          "height": 316,
+          "tabOrder": 14,
+          "config": "{\"name\": \"e314fc3e39ad4fba8635\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 24, \"y\": 384, \"z\": 14, \"width\": 608, \"height\": 316, \"tabOrder\": 14}}], \"singleVisual\": {\"visualType\": \"lineClusteredColumnComboChart\", \"projections\": {\"Category\": [{\"queryRef\": \"forecast_4wk.week_label\", \"active\": true}], \"Y\": [{\"queryRef\": \"Sum(forecast_4wk.forecast_orders)\"}], \"Y2\": [{\"queryRef\": \"Sum(forecast_4wk.proj_cm_turnaround_inr)\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"forecast_4wk\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"week_label\"}, \"Name\": \"forecast_4wk.week_label\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"forecast_orders\"}}, \"Function\": 0}, \"Name\": \"Sum(forecast_4wk.forecast_orders)\"}, {\"Aggregation\": {\"Expression\": {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"proj_cm_turnaround_inr\"}}, \"Function\": 0}, \"Name\": \"Sum(forecast_4wk.proj_cm_turnaround_inr)\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Bonus: 4-Wk Forecast (Wk 17\\u201320) \\u00b7 Backtest MAPE 4.61%'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 384,
+          "z": 15,
+          "width": 608,
+          "height": 152,
+          "tabOrder": 15,
+          "config": "{\"name\": \"941895d862ff48f6b2a7\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 384, \"z\": 15, \"width\": 608, \"height\": 152, \"tabOrder\": 15}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"daytime_habit.segment\"}, {\"queryRef\": \"daytime_habit.pre_day_orders_8wk\"}, {\"queryRef\": \"daytime_habit.post_day_orders_8wk\"}, {\"queryRef\": \"daytime_habit.post_night_orders_8wk\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"daytime_habit\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"segment\"}, \"Name\": \"daytime_habit.segment\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"pre_day_orders_8wk\"}, \"Name\": \"daytime_habit.pre_day_orders_8wk\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"post_day_orders_8wk\"}, \"Name\": \"daytime_habit.post_day_orders_8wk\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"post_night_orders_8wk\"}, \"Name\": \"daytime_habit.post_night_orders_8wk\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Bonus: Do Night Users Order More in Day? (DiD p=0.089)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 648,
+          "y": 548,
+          "z": 16,
+          "width": 608,
+          "height": 152,
+          "tabOrder": 16,
+          "config": "{\"name\": \"13a474b67fbb452bb3f9\", \"layouts\": [{\"id\": 0, \"position\": {\"x\": 648, \"y\": 548, \"z\": 16, \"width\": 608, \"height\": 152, \"tabOrder\": 16}}], \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dq_summary.stage\"}, {\"queryRef\": \"dq_summary.row_count\"}, {\"queryRef\": \"dq_summary.delta_rows\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dq_summary\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"stage\"}, \"Name\": \"dq_summary.stage\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"row_count\"}, \"Name\": \"dq_summary.row_count\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"delta_rows\"}, \"Name\": \"dq_summary.delta_rows\"}]}, \"drillFilterOtherVisuals\": true, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'M1 \\u00b7 Data Cleaning Funnel (340,249 \\u2192 316,981)'\"}}}, \"fontColor\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#CBD5E1'\"}}}}}, \"fontSize\": {\"expr\": {\"Literal\": {\"Value\": \"10.5D\"}}}}}], \"background\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#161C26'\"}}}}}, \"transparency\": {\"expr\": {\"Literal\": {\"Value\": \"0D\"}}}}}], \"border\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"color\": {\"solid\": {\"color\": {\"expr\": {\"Literal\": {\"Value\": \"'#242E3D'\"}}}}}, \"radius\": {\"expr\": {\"Literal\": {\"Value\": \"12D\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

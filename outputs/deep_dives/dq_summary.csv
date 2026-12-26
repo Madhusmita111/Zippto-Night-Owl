@@ -1,0 +1,7 @@
+step_order,stage,row_count,delta_rows,note
+1,Raw orders.csv rows,340249,0,Initial ingestion (all string schema)
+2,Remove duplicate order_id rows,336547,-3702,"Exact: 1,133 | Variant-format: 2,569 (DELIV: 3,477, REF: 123, CANC: 102)"
+3,Remove test orders (is_test=TRUE),335647,-900,"DELIV: 870, CANC: 30, REF: 0"
+4,Separate CANCELLED orders,326986,-8661,Stored in clean_cancelled for ops analysis
+5,Separate REFUNDED (-R) rows,316981,-10005,"Linked to parent DELIVERED order_id (1,461 stamped pre-launch night!)"
+6,Final clean DELIVERED orders,316981,0,Basis for Q1-Q9 & Q12 metrics (100% IST)

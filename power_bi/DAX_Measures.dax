@@ -1,0 +1,210 @@
+// ============================================================================
+// Zippto Night Owl — Copy-Paste DAX Measures (Create a blank "_Measures" table)
+// Expected verified numbers (no slicers active) noted in comments!
+// ============================================================================
+
+// [Q01] Delivered Orders (all 16 weeks) -> 316,981
+Delivered Orders (All 16 Wks) =
+    COUNTROWS('fact_orders_economics')
+
+// Orders Since Launch (Weeks 9–16) -> 173,726
+Orders Since Launch =
+    CALCULATE(
+        COUNTROWS('fact_orders_economics'),
+        'fact_orders_economics'[since_launch] = 1
+    )
+
+// Night Orders Since Launch -> 29,343
+Night Orders =
+    CALCULATE(
+        [Orders Since Launch],
+        'fact_orders_economics'[is_night] = 1
+    )
+
+// Day Orders Since Launch -> 144,383
+Day Orders =
+    CALCULATE(
+        [Orders Since Launch],
+        'fact_orders_economics'[is_night] = 0
+    )
+
+// [Q02] Net GMV Since Launch (by city) -> BLR 3.21Cr | MUM 2.92Cr | GUR 1.70Cr | HYD 1.68Cr
+Net GMV Since Launch =
+    CALCULATE(
+        SUM('fact_orders_economics'[net_gmv]),
+        'fact_orders_economics'[since_launch] = 1
+    )
+
+Gross GMV Since Launch =
+    CALCULATE(
+        SUM('fact_orders_economics'[gmv]),
+        'fact_orders_economics'[since_launch] = 1
+    )
+
+Refunded GMV Since Launch =
+    CALCULATE(
+        SUM('fact_orders_economics'[refund_gmv]),
+        'fact_orders_economics'[since_launch] = 1
+    )
+
+// [Q03] Night Order Share % -> 16.89%
+Night Share % =
+    DIVIDE([Night Orders], [Orders Since Launch], 0)
+
+// [Q04] Average Order Value (GMV) -> Night ₹475.08 | Day ₹575.30
+AOV Since Launch =
+    DIVIDE([Gross GMV Since Launch], [Orders Since Launch], 0)
+
+Night AOV =
+    DIVIDE(
+        CALCULATE([Gross GMV Since Launch], 'fact_orders_economics'[is_night] = 1),
+        [Night Orders],
+        0
+    )
+
+Day AOV =
+    DIVIDE(
+        CALCULATE([Gross GMV Since Launch], 'fact_orders_economics'[is_night] = 0),
+        [Day Orders],
+        0
+    )
+
+// [Q05] On-Time % (delivered <= promised minutes) -> Night 80.31% | Day 66.58%
+On-Time % Since Launch =
+    DIVIDE(
+        CALCULATE(
+            COUNTROWS('fact_orders_economics'),
+            'fact_orders_economics'[since_launch] = 1,
+            'fact_orders_economics'[is_on_time] = 1
+        ),
+        [Orders Since Launch],
+        0
+    )
+
+Night On-Time % =
+    CALCULATE([On-Time % Since Launch], 'fact_orders_economics'[is_night] = 1)
+
+Day On-Time % =
+    CALCULATE([On-Time % Since Launch], 'fact_orders_economics'[is_night] = 0)
+
+// [Q06 & Q07] Contribution Margin (ALWAYS pulls fixed cost from night_store_spine!)
+Variable CM Since Launch =
+    CALCULATE(
+        SUM('fact_orders_economics'[cm_before_store_cost_inr]),
+        'fact_orders_economics'[since_launch] = 1
+    )
+
+Night Variable CM =
+    CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 1)
+
+// Total Fixed Night Store Cost (ALL 896 store-nights = ₹2,060,800)
+Night Fixed Store Cost =
+    SUM('night_store_spine'[fixed_store_cost_inr])
+
+// Total Night CM -> ₹-631,513.43 (HYD: -263,896 | GUR: -265,380 | MUM: -84,422 | BLR: -17,816)
+Night Total CM =
+    [Night Variable CM] - [Night Fixed Store Cost]
+
+// Night CM / Order -> ₹-21.52 (HYD: -52.14 | GUR: -50.65 | MUM: -9.41 | BLR: -1.77)
+Night CM per Order =
+    DIVIDE([Night Total CM], [Night Orders], 0)
+
+// Day CM / Order -> ₹97.17
+Day CM per Order =
+    DIVIDE(
+        CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 0),
+        [Day Orders],
+        0
+    )
+
+// Store-Night Density & Breakeven -> 32.75 avg | 37.11 BE w/ ₹25 fee | 47.22 BE current
+Store-Nights =
+    COUNTROWS('night_store_spine')
+
+Orders per Store-Night =
+    DIVIDE([Night Orders], [Store-Nights], 0)
+
+Night Var CM per Order =
+    DIVIDE([Night Variable CM], [Night Orders], 0)
+
+// [Q08] Night Repeat Rate % -> 85.72% (7,687 of 8,968 night customers)
+Night Customers =
+    CALCULATE(
+        DISTINCTCOUNT('fact_orders_economics'[customer_id]),
+        'fact_orders_economics'[since_launch] = 1,
+        'fact_orders_economics'[is_night] = 1
+    )
+
+Repeat Night Customers (2+) =
+    COUNTROWS(
+        FILTER(
+            VALUES('fact_orders_economics'[customer_id]),
+            [Night Orders] >= 2
+        )
+    )
+
+Night Repeat Rate % =
+    DIVIDE([Repeat Night Customers (2+)], [Night Customers], 0)
+
+// [Q09] Refund Rate (Refunded GMV / GMV) -> Night 2.72% | Day 1.81%
+Refund Rate % =
+    DIVIDE([Refunded GMV Since Launch], [Gross GMV Since Launch], 0)
+
+Night Refund Rate % =
+    CALCULATE([Refund Rate %], 'fact_orders_economics'[is_night] = 1)
+
+Day Refund Rate % =
+    CALCULATE([Refund Rate %], 'fact_orders_economics'[is_night] = 0)
+
+// [Q10 & Q11] Raw Audit Metrics -> 3,702 duplicates | 102,224 UTC rows
+Duplicate Rows Removed =
+    MAX('raw_audit_metrics'[dup_order_id_rows_removed])
+
+UTC Raw Rows =
+    MAX('raw_audit_metrics'[utc_raw_rows])
+
+// [Q12] Free-Delivery Experiment (uses dim_experiment denominator incl. 0-order users!)
+Assigned Users =
+    DISTINCTCOUNT('dim_experiment'[customer_id])
+
+Free Delivery Users =
+    CALCULATE([Assigned Users], 'dim_experiment'[experiment_group] = "free_delivery")
+
+Control Users =
+    CALCULATE([Assigned Users], 'dim_experiment'[experiment_group] = "control")
+
+Free Delivery Night Orders/User =
+    DIVIDE(
+        CALCULATE([Night Orders], 'dim_experiment'[experiment_group] = "free_delivery"),
+        [Free Delivery Users],
+        0
+    )
+
+Control Night Orders/User =
+    DIVIDE(
+        CALCULATE([Night Orders], 'dim_experiment'[experiment_group] = "control"),
+        [Control Users],
+        0
+    )
+
+Experiment Lift % =
+    DIVIDE(
+        [Free Delivery Night Orders/User] - [Control Night Orders/User],
+        [Control Night Orders/User],
+        0
+    )
+
+Experiment Var CM per User =
+    DIVIDE([Night Variable CM], [Assigned Users], 0)
+
+// Dynamic Night CM / Order for Period matrix (Q6 side-by-side table)
+CM per Order (by Period) =
+    IF(
+        SELECTEDVALUE('fact_orders_economics'[period_label]) = "Night",
+        [Night CM per Order],
+        IF(
+            SELECTEDVALUE('fact_orders_economics'[period_label]) = "Day",
+            [Day CM per Order],
+            BLANK()
+        )
+    )

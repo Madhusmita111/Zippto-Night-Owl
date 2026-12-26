@@ -1,0 +1,9 @@
+city,experiment_group,assigned_users,night_orders,orders_per_user,avg_deliv_fee_inr,cm_before_store_per_order_inr,cm_before_store_per_user_inr
+Bengaluru,control,7119,4731,0.6646,25.0,61.83,41.09
+Bengaluru,free_delivery,7255,5339,0.7359,0.0,38.37,28.24
+Gurugram,control,3798,2385,0.628,25.0,61.08,38.35
+Gurugram,free_delivery,3729,2854,0.7654,0.0,36.49,27.93
+Hyderabad,control,3731,2406,0.6449,25.0,63.28,40.81
+Hyderabad,free_delivery,3727,2655,0.7124,0.0,37.31,26.58
+Mumbai,control,6254,4067,0.6503,25.0,61.93,40.27
+Mumbai,free_delivery,6387,4906,0.7681,0.0,36.47,28.01

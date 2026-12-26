@@ -1,0 +1,83 @@
+{
+  "name": "Zippto Night Owl Midnight Slate",
+  "dataColors": [
+    "#38BDF8",
+    "#64748B",
+    "#34D399",
+    "#FB7185",
+    "#94A3B8",
+    "#0284C7",
+    "#059669",
+    "#E11D48"
+  ],
+  "background": "#0F141C",
+  "foreground": "#F1F5F9",
+  "tableAccent": "#38BDF8",
+  "good": "#34D399",
+  "neutral": "#94A3B8",
+  "bad": "#FB7185",
+  "maximum": "#065F46",
+  "center": "#1E293B",
+  "minimum": "#7F1D1D",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#CBD5E1"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#94A3B8"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 22,
+      "color": "#F1F5F9"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#CBD5E1"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#161C26" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#242E3D" } },
+            "radius": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#CBD5E1" } },
+            "background": { "solid": { "color": "#161C26" } },
+            "fontSize": 11
+          }
+        ],
+        "visualHeader": [{ "show": false }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          { "color": { "solid": { "color": "#0F141C" } }, "transparency": 0 }
+        ],
+        "outspace": [
+          { "color": { "solid": { "color": "#0B0F15" } }, "transparency": 0 }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Temp files
+*.tmp
+*.duckdb.wal
+.DS_Store
+Thumbs.db
+
+# Generated local database (compact ZSTD Parquet in data/parquet/ powers Streamlit Cloud)
+data/zippto.duckdb
+data/zippto.db

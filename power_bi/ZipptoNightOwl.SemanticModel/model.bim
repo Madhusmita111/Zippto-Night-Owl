@@ -1,0 +1,1233 @@
+{
+  "name": "ZipptoNightOwl",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "fact_orders_economics",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "sourceColumn": "order_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_date_ist",
+            "dataType": "dateTime",
+            "sourceColumn": "order_date_ist",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order_hour_ist",
+            "dataType": "int64",
+            "sourceColumn": "order_hour_ist",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_night",
+            "dataType": "int64",
+            "sourceColumn": "is_night",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "period_label",
+            "dataType": "string",
+            "sourceColumn": "period_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "since_launch",
+            "dataType": "int64",
+            "sourceColumn": "since_launch",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_num",
+            "dataType": "int64",
+            "sourceColumn": "week_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "promo_code",
+            "dataType": "string",
+            "sourceColumn": "promo_code",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "promised_minutes",
+            "dataType": "int64",
+            "sourceColumn": "promised_minutes",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delivered_minutes",
+            "dataType": "double",
+            "sourceColumn": "delivered_minutes",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "is_on_time",
+            "dataType": "int64",
+            "sourceColumn": "is_on_time",
+            "formatString": "0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "is_refunded",
+            "dataType": "int64",
+            "sourceColumn": "is_refunded",
+            "formatString": "0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "gmv",
+            "dataType": "double",
+            "sourceColumn": "gmv",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "discount",
+            "dataType": "double",
+            "sourceColumn": "discount",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "delivery_fee",
+            "dataType": "double",
+            "sourceColumn": "delivery_fee",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "refund_gmv",
+            "dataType": "double",
+            "sourceColumn": "refund_gmv",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "net_gmv",
+            "dataType": "double",
+            "sourceColumn": "net_gmv",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "net_revenue_inr",
+            "dataType": "double",
+            "sourceColumn": "net_revenue_inr",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "rider_cost_inr",
+            "dataType": "double",
+            "sourceColumn": "rider_cost_inr",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "packaging_cost_inr",
+            "dataType": "double",
+            "sourceColumn": "packaging_cost_inr",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "cm_before_store_cost_inr",
+            "dataType": "double",
+            "sourceColumn": "cm_before_store_cost_inr",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "hour_band",
+            "dataType": "string",
+            "sourceColumn": "hour_band",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_orders_economics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\fact_orders_economics.csv\"), [Delimiter=\",\", Columns=25, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"order_id\", type text}, {\"customer_id\", type text}, {\"store_id\", type text}, {\"city\", type text}, {\"order_date_ist\", type date}, {\"order_hour_ist\", Int64.Type}, {\"is_night\", Int64.Type}, {\"period_label\", type text}, {\"since_launch\", Int64.Type}, {\"week_num\", Int64.Type}, {\"promo_code\", type text}, {\"promised_minutes\", Int64.Type}, {\"delivered_minutes\", type number}, {\"is_on_time\", Int64.Type}, {\"is_refunded\", Int64.Type}, {\"gmv\", type number}, {\"discount\", type number}, {\"delivery_fee\", type number}, {\"refund_gmv\", type number}, {\"net_gmv\", type number}, {\"net_revenue_inr\", type number}, {\"rider_cost_inr\", type number}, {\"packaging_cost_inr\", type number}, {\"cm_before_store_cost_inr\", type number}, {\"hour_band\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "night_store_spine",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "date_key",
+            "dataType": "dateTime",
+            "sourceColumn": "date_key",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_num",
+            "dataType": "int64",
+            "sourceColumn": "week_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "night_orders",
+            "dataType": "int64",
+            "sourceColumn": "night_orders",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "is_zero_order_night",
+            "dataType": "int64",
+            "sourceColumn": "is_zero_order_night",
+            "formatString": "0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fixed_store_cost_inr",
+            "dataType": "double",
+            "sourceColumn": "fixed_store_cost_inr",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "night_store_spine",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\night_store_spine.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"store_id\", type text}, {\"city\", type text}, {\"date_key\", type date}, {\"week_num\", Int64.Type}, {\"night_orders\", Int64.Type}, {\"is_zero_order_night\", Int64.Type}, {\"fixed_store_cost_inr\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "dateTime",
+            "sourceColumn": "date_key",
+            "formatString": "yyyy-mm-dd",
+            "isKey": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_num",
+            "dataType": "int64",
+            "sourceColumn": "month_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "int64",
+            "sourceColumn": "is_weekend",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_num",
+            "dataType": "int64",
+            "sourceColumn": "week_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_label",
+            "dataType": "string",
+            "sourceColumn": "week_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "since_launch",
+            "dataType": "int64",
+            "sourceColumn": "since_launch",
+            "formatString": "0",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_date.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"date_key\", type date}, {\"year\", Int64.Type}, {\"month_num\", Int64.Type}, {\"month_name\", type text}, {\"day_name\", type text}, {\"is_weekend\", Int64.Type}, {\"week_num\", Int64.Type}, {\"week_label\", type text}, {\"since_launch\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_city",
+        "columns": [
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "isKey": true,
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_city",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_city.csv\"), [Delimiter=\",\", Columns=1, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"city\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_stores",
+        "columns": [
+          {
+            "name": "store_id",
+            "dataType": "string",
+            "sourceColumn": "store_id",
+            "isKey": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "night_enabled",
+            "dataType": "int64",
+            "sourceColumn": "night_enabled",
+            "formatString": "0",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_stores",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_stores.csv\"), [Delimiter=\",\", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"store_id\", type text}, {\"city\", type text}, {\"night_enabled\", Int64.Type}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_experiment",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "sourceColumn": "customer_id",
+            "isKey": true,
+            "summarizeBy": "none"
+          },
+          {
+            "name": "city",
+            "dataType": "string",
+            "sourceColumn": "city",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "experiment_group",
+            "dataType": "string",
+            "sourceColumn": "experiment_group",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "assigned_at",
+            "dataType": "dateTime",
+            "sourceColumn": "assigned_at",
+            "formatString": "yyyy-mm-dd",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_experiment",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dim_experiment.csv\"), [Delimiter=\",\", Columns=4, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"customer_id\", type text}, {\"city\", type text}, {\"experiment_group\", type text}, {\"assigned_at\", type date}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dq_summary",
+        "columns": [
+          {
+            "name": "step_order",
+            "dataType": "int64",
+            "sourceColumn": "step_order",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "stage",
+            "dataType": "string",
+            "sourceColumn": "stage",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "row_count",
+            "dataType": "int64",
+            "sourceColumn": "row_count",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "delta_rows",
+            "dataType": "int64",
+            "sourceColumn": "delta_rows",
+            "formatString": "+#,##0;-#,##0;0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "note",
+            "dataType": "string",
+            "sourceColumn": "note",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dq_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\dq_summary.csv\"), [Delimiter=\",\", Columns=5, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"step_order\", Int64.Type}, {\"stage\", type text}, {\"row_count\", Int64.Type}, {\"delta_rows\", Int64.Type}, {\"note\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "raw_audit_metrics",
+        "columns": [
+          {
+            "name": "raw_rows",
+            "dataType": "int64",
+            "sourceColumn": "raw_rows",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dup_order_id_rows_removed",
+            "dataType": "int64",
+            "sourceColumn": "dup_order_id_rows_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dup_exact_full_row_removed",
+            "dataType": "int64",
+            "sourceColumn": "dup_exact_full_row_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dup_variant_format_removed",
+            "dataType": "int64",
+            "sourceColumn": "dup_variant_format_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dup_delivered_removed",
+            "dataType": "int64",
+            "sourceColumn": "dup_delivered_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dup_refunded_removed",
+            "dataType": "int64",
+            "sourceColumn": "dup_refunded_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "dup_cancelled_removed",
+            "dataType": "int64",
+            "sourceColumn": "dup_cancelled_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "utc_raw_rows",
+            "dataType": "int64",
+            "sourceColumn": "utc_raw_rows",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ist_app_raw_rows",
+            "dataType": "int64",
+            "sourceColumn": "ist_app_raw_rows",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "test_unique_rows_removed",
+            "dataType": "int64",
+            "sourceColumn": "test_unique_rows_removed",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pre_launch_night_stamped_refunds",
+            "dataType": "int64",
+            "sourceColumn": "pre_launch_night_stamped_refunds",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "zero_order_store_nights",
+            "dataType": "int64",
+            "sourceColumn": "zero_order_store_nights",
+            "formatString": "#,##0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "fact_logical_md5",
+            "dataType": "string",
+            "sourceColumn": "fact_logical_md5",
+            "summarizeBy": "none"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "raw_audit_metrics",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\raw_audit_metrics.csv\"), [Delimiter=\",\", Columns=13, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"raw_rows\", Int64.Type}, {\"dup_order_id_rows_removed\", Int64.Type}, {\"dup_exact_full_row_removed\", Int64.Type}, {\"dup_variant_format_removed\", Int64.Type}, {\"dup_delivered_removed\", Int64.Type}, {\"dup_refunded_removed\", Int64.Type}, {\"dup_cancelled_removed\", Int64.Type}, {\"utc_raw_rows\", Int64.Type}, {\"ist_app_raw_rows\", Int64.Type}, {\"test_unique_rows_removed\", Int64.Type}, {\"pre_launch_night_stamped_refunds\", Int64.Type}, {\"zero_order_store_nights\", Int64.Type}, {\"fact_logical_md5\", type text}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "experiment_weekly_novelty",
+        "columns": [
+          {
+            "name": "week_num",
+            "dataType": "int64",
+            "sourceColumn": "week_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "week_label",
+            "dataType": "string",
+            "sourceColumn": "week_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "treat_orders",
+            "dataType": "int64",
+            "sourceColumn": "treat_orders",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ctrl_orders",
+            "dataType": "int64",
+            "sourceColumn": "ctrl_orders",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "treat_orders_per_user",
+            "dataType": "double",
+            "sourceColumn": "treat_orders_per_user",
+            "formatString": "0.0000",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "ctrl_orders_per_user",
+            "dataType": "double",
+            "sourceColumn": "ctrl_orders_per_user",
+            "formatString": "0.0000",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "lift_pct",
+            "dataType": "double",
+            "sourceColumn": "lift_pct",
+            "formatString": "+0.0;-0.0;0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "ci95_low_lift_pct",
+            "dataType": "double",
+            "sourceColumn": "ci95_low_lift_pct",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "ci95_high_lift_pct",
+            "dataType": "double",
+            "sourceColumn": "ci95_high_lift_pct",
+            "formatString": "0.0",
+            "summarizeBy": "average"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "experiment_weekly_novelty",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\experiment_weekly_novelty.csv\"), [Delimiter=\",\", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"week_num\", Int64.Type}, {\"week_label\", type text}, {\"treat_orders\", Int64.Type}, {\"ctrl_orders\", Int64.Type}, {\"treat_orders_per_user\", type number}, {\"ctrl_orders_per_user\", type number}, {\"lift_pct\", type number}, {\"ci95_low_lift_pct\", type number}, {\"ci95_high_lift_pct\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "forecast_4wk",
+        "columns": [
+          {
+            "name": "week_num",
+            "dataType": "int64",
+            "sourceColumn": "week_num",
+            "formatString": "0",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "forecast_orders",
+            "dataType": "double",
+            "sourceColumn": "forecast_orders",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ci95_low",
+            "dataType": "double",
+            "sourceColumn": "ci95_low",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "ci95_high",
+            "dataType": "double",
+            "sourceColumn": "ci95_high",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "week_label",
+            "dataType": "string",
+            "sourceColumn": "week_label",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "proj_cm_current_inr",
+            "dataType": "double",
+            "sourceColumn": "proj_cm_current_inr",
+            "formatString": "₹#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "proj_cm_turnaround_inr",
+            "dataType": "double",
+            "sourceColumn": "proj_cm_turnaround_inr",
+            "formatString": "₹#,##0",
+            "summarizeBy": "sum"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "forecast_4wk",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\forecast_4wk.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"week_num\", Int64.Type}, {\"forecast_orders\", type number}, {\"ci95_low\", type number}, {\"ci95_high\", type number}, {\"week_label\", type text}, {\"proj_cm_current_inr\", type number}, {\"proj_cm_turnaround_inr\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "hour_bands_summary",
+        "columns": [
+          {
+            "name": "hour_band",
+            "dataType": "string",
+            "sourceColumn": "hour_band",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "orders",
+            "dataType": "int64",
+            "sourceColumn": "orders",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "gmv",
+            "dataType": "double",
+            "sourceColumn": "gmv",
+            "formatString": "₹#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "net_gmv",
+            "dataType": "double",
+            "sourceColumn": "net_gmv",
+            "formatString": "₹#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "aov",
+            "dataType": "double",
+            "sourceColumn": "aov",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "net_rev_ord",
+            "dataType": "double",
+            "sourceColumn": "net_rev_ord",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "rider_ord",
+            "dataType": "double",
+            "sourceColumn": "rider_ord",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "pkg_ord",
+            "dataType": "double",
+            "sourceColumn": "pkg_ord",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "var_cm_ord",
+            "dataType": "double",
+            "sourceColumn": "var_cm_ord",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "total_var_cm",
+            "dataType": "double",
+            "sourceColumn": "total_var_cm",
+            "formatString": "₹#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "on_time_pct",
+            "dataType": "double",
+            "sourceColumn": "on_time_pct",
+            "formatString": "0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "refund_gmv_pct",
+            "dataType": "double",
+            "sourceColumn": "refund_gmv_pct",
+            "formatString": "0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "fixed_store_cost",
+            "dataType": "double",
+            "sourceColumn": "fixed_store_cost",
+            "formatString": "₹#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "fixed_per_ord",
+            "dataType": "double",
+            "sourceColumn": "fixed_per_ord",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "cm_per_order",
+            "dataType": "double",
+            "sourceColumn": "cm_per_order",
+            "formatString": "₹#,##0.00",
+            "summarizeBy": "average"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "hour_bands_summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\hour_bands_summary.csv\"), [Delimiter=\",\", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"hour_band\", type text}, {\"orders\", Int64.Type}, {\"gmv\", type number}, {\"net_gmv\", type number}, {\"aov\", type number}, {\"net_rev_ord\", type number}, {\"rider_ord\", type number}, {\"pkg_ord\", type number}, {\"var_cm_ord\", type number}, {\"total_var_cm\", type number}, {\"on_time_pct\", type number}, {\"refund_gmv_pct\", type number}, {\"fixed_store_cost\", type number}, {\"fixed_per_ord\", type number}, {\"cm_per_order\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "daytime_habit",
+        "columns": [
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "customers",
+            "dataType": "int64",
+            "sourceColumn": "customers",
+            "formatString": "#,##0",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "pre_day_orders_8wk",
+            "dataType": "double",
+            "sourceColumn": "pre_day_orders_8wk",
+            "formatString": "0.000",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "post_day_orders_8wk",
+            "dataType": "double",
+            "sourceColumn": "post_day_orders_8wk",
+            "formatString": "0.000",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "delta_day_orders",
+            "dataType": "double",
+            "sourceColumn": "delta_day_orders",
+            "formatString": "+0.000;-0.000;0.000",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "post_night_orders_8wk",
+            "dataType": "double",
+            "sourceColumn": "post_night_orders_8wk",
+            "formatString": "0.000",
+            "summarizeBy": "average"
+          },
+          {
+            "name": "post_total_orders_8wk",
+            "dataType": "double",
+            "sourceColumn": "post_total_orders_8wk",
+            "formatString": "0.000",
+            "summarizeBy": "average"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "daytime_habit",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"E:\\Zippto-Night-Owl\\power_bi\\data\\daytime_habit.csv\"), [Delimiter=\",\", Columns=7, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\", {{\"segment\", type text}, {\"customers\", Int64.Type}, {\"pre_day_orders_8wk\", type number}, {\"post_day_orders_8wk\", type number}, {\"delta_day_orders\", type number}, {\"post_night_orders_8wk\", type number}, {\"post_total_orders_8wk\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Measures",
+        "columns": [
+          {
+            "name": "_Placeholder",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "_Placeholder",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Delivered Orders (All 16 Wks)",
+            "expression": "COUNTROWS('fact_orders_economics')",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Orders Since Launch",
+            "expression": "CALCULATE(COUNTROWS('fact_orders_economics'), 'fact_orders_economics'[since_launch] = 1)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Night Orders",
+            "expression": "CALCULATE([Orders Since Launch], 'fact_orders_economics'[is_night] = 1)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Day Orders",
+            "expression": "CALCULATE([Orders Since Launch], 'fact_orders_economics'[is_night] = 0)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Gross GMV Since Launch",
+            "expression": "CALCULATE(SUM('fact_orders_economics'[gmv]), 'fact_orders_economics'[since_launch] = 1)",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "Refunded GMV Since Launch",
+            "expression": "CALCULATE(SUM('fact_orders_economics'[refund_gmv]), 'fact_orders_economics'[since_launch] = 1)",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "Net GMV Since Launch",
+            "expression": "CALCULATE(SUM('fact_orders_economics'[net_gmv]), 'fact_orders_economics'[since_launch] = 1)",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "AOV Since Launch",
+            "expression": "DIVIDE([Gross GMV Since Launch], [Orders Since Launch], 0)",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Night Share %",
+            "expression": "DIVIDE([Night Orders], [Orders Since Launch], 0)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Night AOV",
+            "expression": "DIVIDE(CALCULATE([Gross GMV Since Launch], 'fact_orders_economics'[is_night] = 1), [Night Orders], 0)",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "On-Time % Since Launch",
+            "expression": "DIVIDE(CALCULATE(COUNTROWS('fact_orders_economics'), 'fact_orders_economics'[since_launch] = 1, 'fact_orders_economics'[is_on_time] = 1), [Orders Since Launch], 0)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Night On-Time %",
+            "expression": "CALCULATE([On-Time % Since Launch], 'fact_orders_economics'[is_night] = 1)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Variable CM Since Launch",
+            "expression": "CALCULATE(SUM('fact_orders_economics'[cm_before_store_cost_inr]), 'fact_orders_economics'[since_launch] = 1)",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "Night Variable CM",
+            "expression": "CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 1)",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "Night Fixed Store Cost",
+            "expression": "SUM('night_store_spine'[fixed_store_cost_inr])",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "Night Total CM",
+            "expression": "[Night Variable CM] - [Night Fixed Store Cost]",
+            "formatString": "₹#,##0"
+          },
+          {
+            "name": "Night CM per Order",
+            "expression": "DIVIDE([Night Total CM], [Night Orders], 0)",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Day CM per Order",
+            "expression": "DIVIDE(CALCULATE([Variable CM Since Launch], 'fact_orders_economics'[is_night] = 0), [Day Orders], 0)",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Store-Nights",
+            "expression": "COUNTROWS('night_store_spine')",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Orders per Store-Night",
+            "expression": "DIVIDE([Night Orders], [Store-Nights], 0)",
+            "formatString": "0.00"
+          },
+          {
+            "name": "Night Customers",
+            "expression": "CALCULATE(DISTINCTCOUNT('fact_orders_economics'[customer_id]), 'fact_orders_economics'[since_launch] = 1, 'fact_orders_economics'[is_night] = 1)",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Repeat Night Customers (2+)",
+            "expression": "COUNTROWS(FILTER(VALUES('fact_orders_economics'[customer_id]), [Night Orders] >= 2))",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Night Repeat Rate %",
+            "expression": "DIVIDE([Repeat Night Customers (2+)], [Night Customers], 0)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Night Refund Rate %",
+            "expression": "DIVIDE(CALCULATE([Refunded GMV Since Launch], 'fact_orders_economics'[is_night] = 1), CALCULATE([Gross GMV Since Launch], 'fact_orders_economics'[is_night] = 1), 0)",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "Duplicate Rows Removed",
+            "expression": "MAX('raw_audit_metrics'[dup_order_id_rows_removed])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "UTC Raw Rows",
+            "expression": "MAX('raw_audit_metrics'[utc_raw_rows])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Assigned Users",
+            "expression": "DISTINCTCOUNT('dim_experiment'[customer_id])",
+            "formatString": "#,##0"
+          },
+          {
+            "name": "Free Delivery Night Orders/User",
+            "expression": "DIVIDE(CALCULATE([Night Orders], 'dim_experiment'[experiment_group] = \"free_delivery\"), CALCULATE([Assigned Users], 'dim_experiment'[experiment_group] = \"free_delivery\"), 0)",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "Control Night Orders/User",
+            "expression": "DIVIDE(CALCULATE([Night Orders], 'dim_experiment'[experiment_group] = \"control\"), CALCULATE([Assigned Users], 'dim_experiment'[experiment_group] = \"control\"), 0)",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "Experiment Lift %",
+            "expression": "DIVIDE([Free Delivery Night Orders/User] - [Control Night Orders/User], [Control Night Orders/User], 0)",
+            "formatString": "+0.00%;-0.00%;0.00%"
+          },
+          {
+            "name": "Night Orders per Assigned User",
+            "expression": "DIVIDE([Night Orders], [Assigned Users], 0)",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "Var CM per Assigned User",
+            "expression": "DIVIDE([Night Variable CM], [Assigned Users], 0)",
+            "formatString": "₹#,##0.00"
+          },
+          {
+            "name": "Worst Night City",
+            "expression": "VAR t = ADDCOLUMNS(VALUES('dim_city'[city]), \"CM\", [Night CM per Order]) RETURN CONCATENATEX(TOPN(1, t, [CM], ASC), 'dim_city'[city], \", \")"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Measures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #table(type table [_Placeholder = Int64.Type], {{1}})",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "rel_date_fact",
+        "fromTable": "fact_orders_economics",
+        "fromColumn": "order_date_ist",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "rel_date_spine",
+        "fromTable": "night_store_spine",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key"
+      },
+      {
+        "name": "rel_city_fact",
+        "fromTable": "fact_orders_economics",
+        "fromColumn": "city",
+        "toTable": "dim_city",
+        "toColumn": "city"
+      },
+      {
+        "name": "rel_city_spine",
+        "fromTable": "night_store_spine",
+        "fromColumn": "city",
+        "toTable": "dim_city",
+        "toColumn": "city"
+      },
+      {
+        "name": "rel_exp_fact",
+        "fromTable": "fact_orders_economics",
+        "fromColumn": "customer_id",
+        "toTable": "dim_experiment",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "rel_store_fact",
+        "fromTable": "fact_orders_economics",
+        "fromColumn": "store_id",
+        "toTable": "dim_stores",
+        "toColumn": "store_id"
+      },
+      {
+        "name": "rel_store_spine",
+        "fromTable": "night_store_spine",
+        "fromColumn": "store_id",
+        "toTable": "dim_stores",
+        "toColumn": "store_id"
+      }
+    ]
+  }
+}

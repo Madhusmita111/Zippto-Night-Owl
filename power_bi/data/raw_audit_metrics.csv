@@ -1,0 +1,2 @@
+raw_rows,dup_order_id_rows_removed,dup_exact_full_row_removed,dup_variant_format_removed,dup_delivered_removed,dup_refunded_removed,dup_cancelled_removed,utc_raw_rows,ist_app_raw_rows,test_unique_rows_removed,pre_launch_night_stamped_refunds,zero_order_store_nights,fact_logical_md5
+340249,3702,1133,2569,3477,123,102,102224,238025,900,1461,0,1eb03d553b9c397b91510ba29e1c81df

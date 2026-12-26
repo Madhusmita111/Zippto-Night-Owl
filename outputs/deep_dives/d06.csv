@@ -1,0 +1,3 @@
+segment,customers,avg_pre_day_orders_8wk,avg_post_day_orders_8wk,delta_day_orders_8wk,avg_post_night_orders_8wk,net_total_order_delta_8wk
+Night Adopter,8968,3.454,3.439,-0.015,3.272,3.257
+Day-Only Customer,31366,3.58,3.62,0.04,0.0,0.04

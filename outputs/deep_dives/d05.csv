@@ -1,0 +1,5 @@
+period,promo_code,orders,aov_inr,avg_discount_inr,cm_before_store_inr,refund_gmv_pct
+Night,NO_PROMO,24026,475.68,0.0,51.21,2.78
+Night,NIGHT15,5317,472.33,59.82,37.41,2.46
+Day,NO_PROMO,118551,575.46,0.0,99.79,1.78
+Day,SAVE15,25832,574.57,65.54,85.18,1.95
