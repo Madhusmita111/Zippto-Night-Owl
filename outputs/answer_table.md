@@ -1,6 +1,6 @@
 # Zippto Night Owl — Answer Table (Q1–Q12)
 
-All queries live in [`sql/12_questions.sql`](../sql/12_questions.sql) as portable ANSI SQL (executed locally on SQLite 3.35.5; compatible with DuckDB).
+All queries live in [`sql/12_questions.sql`](../sql/12_questions.sql) as portable ANSI SQL.
 
 | # | Business Question | Verified Answer |
 |---|---|---|
