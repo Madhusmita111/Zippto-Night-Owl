@@ -2,7 +2,7 @@ id,question,answer,sql_query
 Q1,Delivered orders after cleaning (all 16 weeks),"316,981 delivered orders","SELECT
     COUNT(*) AS cleaned_delivered_orders
 FROM clean_orders"
-Q2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: ₹32,123,771.74 | #2 Mumbai: ₹29,164,027.49 | #3 Gurugram: ₹17,017,372.66 | #4 Hyderabad: ₹16,815,852.52","WITH city_gmv AS (
+Q2,"Net GMV (GMV minus refunds) by city since launch, ranked","#1 Bengaluru: 32,123,771.74 | #2 Mumbai: 29,164,027.49 | #3 Gurugram: 17,017,372.66 | #4 Hyderabad: 16,815,852.52","WITH city_gmv AS (
     SELECT
         o.city,
         COUNT(*) AS delivered_orders,
