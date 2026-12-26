@@ -58,56 +58,143 @@ st.markdown(
 
         /* Slim dark navy sidebar rail contrasting clean light canvas */
         section[data-testid="stSidebar"] {{
-            background-color: {RAIL};
+            background-color: {RAIL} !important;
             border-right: none;
-            width: 248px !important;
+            width: 264px !important;
+        }}
+        section[data-testid="stSidebar"] > div:first-child,
+        section[data-testid="stSidebar"] [data-testid="stSidebarContent"],
+        section[data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {{
+            padding-top: 0.65rem !important;
+        }}
+        section[data-testid="stSidebar"] [data-testid="stSidebarHeader"] {{
+            min-height: 1.4rem !important;
+            padding: 0.3rem 0.6rem 0 0.6rem !important;
+            height: 1.8rem !important;
         }}
         section[data-testid="stSidebar"] label p {{
-            color: #CBD5E1 !important; font-size: 0.78rem !important; font-weight: 500;
+            color: #CBD5E1 !important; font-size: 0.82rem !important; font-weight: 500;
         }}
         section[data-testid="stSidebar"] div[data-baseweb="select"] > div {{
-            background-color: #1E2436 !important;
-            border-color: #2D354D !important;
+            background-color: #1E2538 !important;
+            border: 1px solid #2F3852 !important;
             color: #F8FAFC !important;
             border-radius: 10px !important;
             font-size: 0.82rem !important;
         }}
+        section[data-testid="stSidebar"] div[data-baseweb="select"] span,
+        section[data-testid="stSidebar"] div[data-baseweb="select"] svg {{
+            color: #F8FAFC !important; fill: #CBD5E1 !important;
+        }}
         section[data-testid="stSidebar"] span[data-baseweb="tag"] {{
-            background-color: #2B344D !important; color: #F8FAFC !important;
-            font-size: 0.72rem !important;
+            background-color: #FF7E5F !important; color: #FFFFFF !important;
+            font-size: 0.72rem !important; font-weight: 600 !important;
+            border-radius: 6px !important;
         }}
 
-        /* Prominent yet balanced Zippto brand wordmark */
+        /* Prominent Zippto brand wordmark moved up cleanly */
         .brand {{
-            display: flex; align-items: center; gap: 10px;
-            padding: 0.3rem 0 1rem 0; margin-bottom: 0.75rem;
+            display: flex; align-items: center; gap: 11px;
+            padding: 0 0 0.9rem 0; margin: 0 0 0.8rem 0;
             border-bottom: 1px solid #262E44;
         }}
         .brand-mark {{
-            width: 34px; height: 34px; border-radius: 10px;
+            width: 40px; height: 40px; border-radius: 11px;
             background: linear-gradient(135deg, #FF9966 0%, #FF5E62 100%);
             color: #FFFFFF; display: inline-flex; align-items: center;
-            justify-content: center; font-weight: 700; font-size: 17px; flex-shrink: 0;
+            justify-content: center; font-weight: 800; font-size: 20px; flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(255, 94, 98, 0.28);
         }}
-        .brand-name {{ font-size: 1.38rem; font-weight: 700; color: #FFFFFF; letter-spacing: -0.025em; line-height: 1.05; }}
-        .brand-sub {{ font-size: 0.7rem; color: #94A3B8; margin-top: 2px; letter-spacing: 0.03em; text-transform: uppercase; }}
+        .brand-name {{ font-size: 1.72rem; font-weight: 800; color: #FFFFFF; letter-spacing: -0.03em; line-height: 1.02; }}
+        .brand-sub {{ font-size: 0.73rem; color: #94A3B8; margin-top: 2px; letter-spacing: 0.05em; text-transform: uppercase; }}
 
-        /* Pill nav items */
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label {{
-            background: transparent; border-radius: 999px;
-            padding: 0.46rem 0.85rem !important; margin-bottom: 0.22rem;
-            transition: background 0.15s ease;
+        /* Full-width crisp pill nav items — hide default orange radio dot! */
+        section[data-testid="stSidebar"] div[role="radiogroup"] {{
+            gap: 4px !important;
+            width: 100% !important;
         }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover {{ background: #1E2436; }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) {{
-            background: #FFFFFF;
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label,
+        section[data-testid="stSidebar"] label[data-baseweb="radio"] {{
+            background: transparent !important;
+            border-radius: 10px !important;
+            padding: 0.56rem 0.95rem !important;
+            margin: 0 !important;
+            width: 100% !important;
+            display: flex !important;
+            align-items: center !important;
+            cursor: pointer !important;
+            transition: background 0.15s ease !important;
         }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p {{
-            color: {RAIL} !important; font-weight: 600 !important;
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child,
+        section[data-testid="stSidebar"] label[data-baseweb="radio"] > div:first-child,
+        section[data-testid="stSidebar"] input[type="radio"] {{
+            display: none !important;
+            width: 0 !important;
+            margin: 0 !important;
         }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] > label > div:first-child {{ display: none; }}
-        section[data-testid="stSidebar"] div[role="radiogroup"] p {{
-            font-size: 0.84rem !important; color: #CBD5E1; margin: 0;
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label:hover,
+        section[data-testid="stSidebar"] label[data-baseweb="radio"]:hover {{
+            background: #1E2538 !important;
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked),
+        section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) {{
+            background: #FFFFFF !important;
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] p,
+        section[data-testid="stSidebar"] label[data-baseweb="radio"] p {{
+            font-size: 0.98rem !important;
+            font-weight: 500 !important;
+            color: #E2E8F0 !important;
+            margin: 0 !important;
+            line-height: 1.3 !important;
+        }}
+        section[data-testid="stSidebar"] div[role="radiogroup"] > label:has(input:checked) p,
+        section[data-testid="stSidebar"] label[data-baseweb="radio"]:has(input:checked) p {{
+            color: {RAIL} !important;
+            font-weight: 700 !important;
+        }}
+
+        /* Force Ask-the-Data chat input box to crisp WHITE with dark readable text! */
+        [data-testid="stBottom"],
+        [data-testid="stBottom"] > div,
+        [data-testid="stBottomBlockContainer"] {{
+            background-color: {CANVAS} !important;
+        }}
+        [data-testid="stChatInput"],
+        [data-testid="stChatInput"] > div,
+        [data-testid="stChatInput"] form {{
+            background-color: #FFFFFF !important;
+            border-color: #D6D3CD !important;
+            border-radius: 14px !important;
+        }}
+        [data-testid="stChatInput"] {{
+            border: 1.5px solid #D6D3CD !important;
+            box-shadow: 0 2px 10px rgba(20, 24, 36, 0.05) !important;
+        }}
+        [data-testid="stChatInput"]:focus-within {{
+            border-color: #FF7E5F !important;
+            box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.16) !important;
+        }}
+        [data-testid="stChatInput"] textarea,
+        [data-testid="stChatInputTextArea"] {{
+            background-color: #FFFFFF !important;
+            color: #18181B !important;
+            caret-color: #18181B !important;
+            font-size: 0.94rem !important;
+        }}
+        [data-testid="stChatInput"] textarea::placeholder,
+        [data-testid="stChatInputTextArea"]::placeholder {{
+            color: #6B7280 !important;
+            opacity: 1 !important;
+        }}
+        [data-testid="stChatInput"] button {{
+            background-color: #141824 !important;
+            color: #FFFFFF !important;
+            border-radius: 9px !important;
+        }}
+        [data-testid="stChatInput"] button svg {{
+            fill: #FFFFFF !important;
+            stroke: #FFFFFF !important;
         }}
 
         /* Top bar — crisp & balanced (not oversized!) */

@@ -2,7 +2,7 @@
 base = "light"
 primaryColor = "#F97316"
 backgroundColor = "#F4F4F2"
-secondaryBackgroundColor = "#141824"
+secondaryBackgroundColor = "#FFFFFF"
 textColor = "#18181B"
 font = "sans serif"
 
